@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Presupuesto · Plan de la cocina</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+:root{
+  --bg:#f7f4ef; --surface:#ffffff; --fg:#2a241f; --muted:#6f655b; --line:#e2dbd1;
+  --clay:#b4562f; --olive:#6e7144; --sand:#d6c4a3; --walnut:#4e2a12; --linen:#e7dccb;
+  --ok:#2f7d4f; --warn:#a06a0c; --bad:#b23b2a;
+  --pfloor:#f1ece4; --pfloor2:#ece3d6; --pwall:#3b342d; --pline:#6b5d4f; --ptext:#2a241f; --pmuted:#7a7066; --pupper:#b4562f; --pbase:#dcc6a5; --ptall:#c2a57f;
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --body:"Source Sans 3",ui-sans-serif,system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1c1915; --surface:#25211c; --fg:#efe9e1; --muted:#a99f93; --line:#3a342d;
+  --clay:#d9764d; --olive:#a5a974; --sand:#cbb48d; --walnut:#c08a5c; --linen:#4a4136;
+  --ok:#5fbf86; --warn:#e0ad45; --bad:#ec7a68;
+  --pfloor:#2e2923; --pfloor2:#36302a; --pwall:#d8cfc3; --pline:#a1907c; --ptext:#efe9e1; --pmuted:#a99f93; --pupper:#e08a62; --pbase:#6b5640; --ptall:#7d6348; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1c1915; --surface:#25211c; --fg:#efe9e1; --muted:#a99f93; --line:#3a342d;
+  --clay:#d9764d; --olive:#a5a974; --sand:#cbb48d; --walnut:#c08a5c; --linen:#4a4136;
+  --ok:#5fbf86; --warn:#e0ad45; --bad:#ec7a68;
+  --pfloor:#2e2923; --pfloor2:#36302a; --pwall:#d8cfc3; --pline:#a1907c; --ptext:#efe9e1; --pmuted:#a99f93; --pupper:#e08a62; --pbase:#6b5640; --ptall:#7d6348; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 80px}
+.wrap{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:190px minmax(0,1fr);gap:44px}
+.toc{position:sticky;top:24px;align-self:start;display:grid;gap:5px;font-size:.88rem;max-height:calc(100vh - 48px);overflow:auto}
+.toc b{font:600 .7rem var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+.toc a{color:var(--muted);text-decoration:none}.toc a:hover{color:var(--clay)}
+@media (max-width:880px){.wrap{grid-template-columns:1fr}.toc{display:none}h1{font-size:2rem!important}body{font-size:16px}}
+main{display:grid;gap:60px;min-width:0}
+h1,h2,h3{font-family:var(--display);font-weight:700;text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:2.6rem;letter-spacing:-.01em}
+h2{font-size:1.7rem}
+h3{font-size:1.15rem;font-weight:500}
+p{margin:0;max-width:68ch}
+a{color:var(--clay)}
+.eyebrow{font:600 .75rem/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:1.15rem;color:var(--muted);margin-top:12px;max-width:64ch}
+section{display:grid;gap:18px;scroll-margin-top:24px}
+ul,ol{margin:0;padding-left:1.25em;display:grid;gap:8px;max-width:72ch}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.sw{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.sw i{display:block;height:64px}
+.sw div{padding:8px 10px;font-size:.85rem;display:grid;gap:2px}
+.sw b{font-weight:600}.sw span{color:var(--muted)}
+.callout{border-left:4px solid var(--clay);background:var(--surface);padding:14px 18px;border-radius:0 8px 8px 0;display:grid;gap:6px}
+.callout.warn{border-color:var(--warn)}.callout.ok{border-color:var(--ok)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:.92rem}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 .72rem var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);background:var(--bg)}
+tr.sub td{background:var(--bg);font-weight:600}
+tr.tot td{font-weight:700;border-top:2px solid var(--fg)}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;font-size:.85rem}
+.tag{display:inline-block;font:600 .7rem var(--body);padding:1px 7px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.v{color:var(--ok)} .p{color:var(--warn)} .n{color:var(--muted)}
+.note{color:var(--muted);font-size:.92rem}
+.cta{display:inline-block;background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:600}
+.cta.alt{background:none;color:var(--fg);border:1px solid var(--line)}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.photos figure{margin:0;display:grid;gap:4px}
+.photos img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;border:1px solid var(--line);display:block}
+.photos figcaption{font-size:.8rem;color:var(--muted)}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:600 .85rem var(--body);padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.opt{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:10px;align-content:start}
+.opt.rec{border:2px solid var(--clay)}
+.opt .k{font:600 .72rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.opt.rec .k{color:var(--clay)}
+.opt ul{font-size:.92rem;gap:5px}
+.opt .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.82rem;color:var(--muted)}
+.opt .meta b{color:var(--fg);font-weight:600}
+.opt .price{font:500 1.25rem var(--display)}
+.opt .price small{font:400 .8rem var(--body);color:var(--muted)}
+.plan{width:100%;height:auto;display:block;background:var(--bg);border-radius:8px;max-height:430px}
+.opt p{font-size:.95rem}
+.comp{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.comp .opt{padding:14px;gap:6px}
+.comp h3{font-size:1.02rem}
+.comp .opt p,.comp .opt li{font-size:.88rem}
+.zones{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.zones>div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:8px;align-content:start}
+.zones .k{font:600 .72rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.zones ul{font-size:.92rem;gap:6px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);align-items:center}
+.legend i{display:inline-block;width:18px;height:10px;margin-right:5px;vertical-align:middle;border-radius:2px}
+.recs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.recs>div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:10px;align-content:start}
+.phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.phase{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:4px;align-content:start}
+.phase .amt{font:500 1.35rem var(--display)}
+.phase .amt small{font:400 .8rem var(--body);color:var(--muted)}
+.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.controls label{display:grid;gap:4px;font-size:.82rem;color:var(--muted)}
+select,input[type=number]{font:16px var(--body);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg)}
+.big{font:500 2rem var(--display)}
+@media (max-width:640px){
+  .tablewrap{overflow:visible;border:0;background:none;border-radius:0}
+  table{min-width:0;font-size:.93rem}
+  thead{display:none}
+  tbody{display:grid;gap:8px}
+  tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+  td{border:0;padding:0;min-width:0}
+  tr.sub{display:block;background:none;border:0;padding:14px 0 2px}
+  tr.sub td{background:none;font:700 1.1rem var(--display)}
+  td.num{text-align:left}
+  td[data-l]::before{content:attr(data-l);display:block;font:600 .68rem var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+}
+#gate{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:24px 16px}
+#gate form{display:grid;gap:12px;width:min(340px,100%);text-align:center}
+#gate input{font:16px var(--body);padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg)}
+#gate button{font:600 1rem var(--body);padding:12px;border:0;border-radius:8px;background:var(--fg);color:var(--bg);cursor:pointer}
+#gate .err{color:#b23b2a;font-size:.9rem;min-height:1.2em}
+html.locked body>*:not(#gate){visibility:hidden}
+html:not(.locked) #gate{display:none}
+[hidden]{display:none!important}
+body{padding-top:0!important}
+.topnav{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line);margin:0 -16px 32px;padding:10px 16px;display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap}
+.topnav .brand{font:700 1.05rem var(--display);color:var(--fg);text-decoration:none;margin-right:auto}
+.topnav nav{display:flex;gap:4px;flex-wrap:wrap}
+.topnav nav a{display:inline-flex;align-items:center;min-height:40px;padding:6px 16px;border-radius:999px;text-decoration:none;color:var(--fg);font-weight:600}
+.topnav nav a:hover{background:var(--line)}
+.topnav nav a[aria-current="page"]{background:var(--fg);color:var(--bg)}
+.toc{top:80px!important}
+section{scroll-margin-top:80px!important}
+.wrap.one{grid-template-columns:minmax(0,1fr);max-width:1000px}
+.frame3d{border:1px solid var(--line);border-radius:12px;overflow:hidden;height:min(92vh,900px)}
+.frame3d iframe{width:100%;height:100%;border:0;display:block}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);max-width:min(560px,92vw);background:var(--fg);color:var(--bg);padding:12px 16px;border-radius:10px;font-size:.9rem;overflow-wrap:anywhere;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#f1card,#f2card{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+details summary{cursor:pointer;color:var(--muted);font-size:.9rem}
+</style>
+
+</head>
+<body>
+<script>document.documentElement.classList.add("locked");try{if(localStorage.getItem("menjador-ok")==="1")document.documentElement.classList.remove("locked")}catch(e){}</script>
+<div id="gate"><form id="gateForm" autocomplete="off"><strong style="font-size:1.2rem">Cocina</strong><label for="gatePw">Contraseña</label><input id="gatePw" type="password" autocomplete="current-password"><button type="submit">Entrar</button><div class="err" id="gateErr" aria-live="polite"></div></form></div>
+<script>(function(){const H="23ece9fa068a08c46426fb8370b33a6409d7c335f0676ffbd939edb82d1561d9";const f=document.getElementById("gateForm");
+async function h(t){const d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,"0")).join("")}
+f.addEventListener("submit",async e=>{e.preventDefault();const v=document.getElementById("gatePw").value.trim();let ok=false;try{ok=(window.crypto&&crypto.subtle)?(await h(v))===H:btoa(v)==="SGFiaWJp"}catch(_){try{ok=btoa(v)==="SGFiaWJp"}catch(__){ok=false}}
+if(ok){try{localStorage.setItem("menjador-ok","1")}catch(_){}document.documentElement.classList.remove("locked");window.dispatchEvent(new Event("resize"))}else{document.getElementById("gateErr").textContent="Contraseña incorrecta."}})})();</script>
+
+<header class="topnav"><a class="brand" href="index.html">Plan de la cocina</a><nav aria-label="Secciones"><a href="index.html">Inicio</a><a href="cuina3d.html">3D</a><a href="presupuesto.html" aria-current="page">Presupuesto</a></nav></header>
+
+<div class="wrap one">
+<main>
+<header>
+  <div class="eyebrow">Cocina · fase 1 y fase 2 · precios en Colombia, diciembre 2026</div>
+  <h1 style="margin-top:10px">Presupuesto</h1>
+  <p class="lede">Lo que cuesta cada fase, partida por partida. Qué es cada fase y por qué se hace así está en <a href="index.html">Inicio</a>; cómo queda, en el <a href="cuina3d.html">3D</a>.</p>
+</header>
+<section id="presupuesto">
+  <h2>Presupuesto</h2>
+  <p>Precios en pesos colombianos. Cada línea indica si el precio está <span class="tag v">verificado</span> en la web de la tienda, es <span class="tag p">parcial</span> (precio de referencia o de un producto parecido) o es <span class="tag n">estimado</span> por mí. Las partidas <span class="tag p">si hace falta</span> no están en el total.</p>
+  <div class="phases" id="sum"></div>
+  <div class="controls">
+    <label>Ver detalle de<select id="selLay"><option value="F1">Fase 1</option><option value="F2">Fase 2</option></select></label>
+    <label>Cambio COP por euro<input id="rate" type="number" value="3800" step="50" min="1000"></label>
+  </div>
+  <div class="tablewrap"><table id="bud"><thead><tr><th>Partida</th><th>Cant.</th><th>Dónde</th><th>COP</th><th>Estado</th></tr></thead><tbody></tbody></table></div>
+  <p class="note">El cambio a euros es solo orientativo: pon el del día. Los rangos amplios son de mano de obra y carpintería, que dependen mucho de la ciudad y del profesional. Pidan siempre tres presupuestos.</p>
+</section>
+
+<section id="tiendas">
+  <h2>Dónde comprar</h2>
+  <div class="tablewrap"><table><thead><tr><th>Qué</th><th>Dónde</th><th>Notas</th></tr></thead><tbody>
+    <tr><td data-l="Qué">Accesorios, luz LED, repisas, recipientes</td><td data-l="Dónde"><a href="https://www.ikea.com/co/es/" rel="noopener">IKEA Colombia</a></td><td data-l="Notas">Tienda en línea y tiendas en Bogotá, Medellín y Cali. El armado se paga aparte. Los muebles de cocina METOD salen caros en Colombia.</td></tr>
+    <tr><td data-l="Qué">Estufa, campana, grifería, cerámica, pintura, estuco</td><td data-l="Dónde"><a href="https://www.homecenter.com.co/" rel="noopener">Homecenter</a></td><td data-l="Notas">Tienen servicio de instalación de campana (62.900).</td></tr>
+    <tr><td data-l="Qué">Muebles a medida</td><td data-l="Dónde">Carpintero o taller de cocinas</td><td data-l="Notas">Pedir melamina RH de 15 mm, canto grueso, bisagras con freno y correderas de extensión total. El tablero RH cuesta unos 230.000–300.000 COP (<a href="https://www.homecenter.com.co/homecenter-co/product/912896/tablero-aglomerado-melaminico-mdp-fibra-rh-15mm-183x250cm-masisa/912896/" rel="noopener">Masisa en Homecenter</a>, <a href="https://madecentro.com/products/tablero-aglomerado-melamina-blanco-rh-primavera-1-83-2-44-cm" rel="noopener">Madecentro</a>). Díganle desde el principio que habrá una fase 2.</td></tr>
+    <tr><td data-l="Qué">Mesón de cuarzo o granito</td><td data-l="Dónde">Marmolería local</td><td data-l="Notas">Mide cuando los muebles bajos ya están montados y tarda 1–2 semanas. Que incluya los cortes de la estufa y del lavaplatos, y anoten la referencia exacta del material para la fase 2.</td></tr>
+    <tr><td data-l="Qué">Para comparar</td><td data-l="Dónde"><a href="https://www.alkosto.com/" rel="noopener">Alkosto</a>, <a href="https://www.falabella.com.co/" rel="noopener">Falabella</a>, <a href="https://www.mercadolibre.com.co/" rel="noopener">Mercado Libre</a>, <a href="https://madecentro.com/" rel="noopener">Madecentro</a></td><td data-l="Notas">Electrodomésticos y cosas pequeñas (canecas extraíbles, ganchos, soporte de trapero).</td></tr>
+  </tbody></table></div>
+</section>
+</main>
+</div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+const C=window.CUINA;
+const fmt=n=>Math.round(n).toLocaleString('es-CO');
+const M=n=>(n/1e6).toLocaleString('es-CO',{maximumFractionDigits:1,minimumFractionDigits:1});
+const ST={v:['v','verificado'],p:['p','parcial'],e:['n','estimado']};
+const tag=s=>`<span class="tag ${ST[s][0]}">${ST[s][1]}</span>`;
+const rate=()=>Math.max(1000,+document.getElementById('rate').value||3800);
+const eur=(lo,hi)=>`≈ ${fmt(lo/rate())}–${fmt(hi/rate())} €`;
+const L=id=>C.LAYOUTS.find(l=>l.id===id);
+const PH={ingeniero:0,licencia:0,biga:0,dem_obra:1,dem_mur:1,resane:1,mou_heat:1,anular:1,p_hidr:1,p_elec:1,p_gas:1,terraza:1,cubierta_t:1,
+  mo_ench:1,adh:1,tile_wall:1,floor:1,mo_pint:1,paint_g:1,estuco:1,mo_techo:1,mo_ladr:1,seal:1,rejunte:1,
+  cab_ml:2,cab_base_ml:2,cab_shallow_ml:2,cab_tall:2,corner:2,cubos:2,org_limp:4,mover_mod:2,wt_stone:2,wt_lam:2,inst_cocina:2,sink:2,tap:2,
+  hob:3,hood:3,inst_hood:3,led_bar:3,panel_led:3,rev_gas:3};
+const PHN=['Antes de empezar','Obra e instalaciones','Muebles y mesón','Electrodomésticos, luz y gas','Ordenar y decorar'];
+const sel=document.getElementById('selLay');
+
+function renderBud(){
+  const l=L(sel.value),c=C.costOf(l);
+  const groups=PHN.map(()=>[]);for(const r of c.rows)groups[PH[r.id]??4].push(r);
+  let html='';
+  groups.forEach((g,i)=>{if(!g.length)return;html+=`<tr class="sub"><td colspan="5">${PHN[i]}</td></tr>`;
+    for(const r of g){const it=r.it;html+=`<tr><td data-l="Partida">${it.url?`<a href="${it.url}" rel="noopener">${it.n}</a>`:it.n}${r.cond?' <span class="tag p">si hace falta</span>':''}</td><td class="num" data-l="Cant.">${(+r.q).toLocaleString('es-CO')} ${it.u}</td><td data-l="Dónde">${it.s}</td><td class="num" data-l="COP">${r.lo===r.hi?fmt(r.lo):fmt(r.lo)+'–'+fmt(r.hi)}</td><td data-l="Estado">${tag(it.st)}</td></tr>`}});
+  html+=`<tr><td colspan="3">Imprevistos (10–15 %)</td><td class="num">${fmt(c.contLo)}–${fmt(c.contHi)}</td><td></td></tr>`;
+  html+=`<tr class="tot"><td colspan="3">Total ${l.id==='F1'?'fase 1':'fase 2'} sin las partidas «si hace falta»</td><td class="num">${fmt(c.totLo)}–${fmt(c.totHi)}</td><td class="num">${eur(c.totLo,c.totHi)}</td></tr>`;
+  if(c.clo)html+=`<tr><td colspan="3">Partidas «si hace falta»</td><td class="num">${fmt(c.clo)}–${fmt(c.chi)}</td><td class="num">${eur(c.clo,c.chi)}</td></tr>`;
+  document.querySelector('#bud tbody').innerHTML=html;
+}
+function renderSum(){
+  const a=C.costOf(L('F1')),b=C.costOf(L('F2'));
+  const box=(t,lo,hi,n)=>`<div class="phase"><div class="eyebrow">${t}</div><div class="amt">${M(lo)}–${M(hi)} M <small>COP</small></div><div class="note">${eur(lo,hi)}${n?' · '+n:''}</div></div>`;
+  document.getElementById('sum').innerHTML=box('Fase 1',a.totLo,a.totHi,'')+box('Fase 2 (además de la 1)',b.totLo,b.totHi,'')+
+    box('Si hacen falta viga y licencia',b.clo,b.chi,'solo fase 2')+box('Total fase 1 + fase 2',a.totLo+b.totLo,a.totHi+b.totHi,'sin viga ni licencia');
+  if(0)for(const [id,c] of [['F1',a],['F2',b]])document.querySelectorAll(`[data-p="${id}"]`).forEach(e=>e.innerHTML=`${M(c.totLo)}–${M(c.totHi)} M COP <small>${eur(c.totLo,c.totHi)}${id==="F2"&&c.clo?` · si hacen falta viga y licencia: +${M(c.clo)}–${M(c.chi)} M`:''}</small>`);
+}
+function all(){renderBud();renderSum()}
+sel.addEventListener('change',renderBud);
+const rt=document.getElementById('rate');try{const s=localStorage.getItem('cuina-rate-3800');if(s)rt.value=s}catch(e){}
+rt.addEventListener('input',()=>{try{localStorage.setItem('cuina-rate-3800',rt.value)}catch(e){}all()});
+all();
+/* enlaces externos: si el visor no los abre, la dirección queda copiada */
+const toast=document.createElement('div');toast.id='toast';toast.setAttribute('role','status');document.body.appendChild(toast);let tt;
+const framed=window.top!==window;if(!framed)for(const x of document.querySelectorAll('a[href^="http"]'))x.target='_blank';
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="http"]');if(!a)return;if(!framed){a.target='_blank';return}
+  const show=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),6000)};
+  try{navigator.clipboard.writeText(a.href).then(()=>show('Enlace copiado. Si no se abrió, pégalo en el navegador: '+a.href),()=>show('Dirección: '+a.href))}catch(_){show('Dirección: '+a.href)}});
+})();
+</script>
+</body>
+</html>
