@@ -17,7 +17,7 @@ const SINK=y => ({t:'sink',x:8,y:y+8,w:44,d:44});
 const HOOD=y => ({t:'hood',x:0,y,w:50,d:60,z:160});
 const R  = (y,len,l,t='base',o={}) => Object.assign({t,x:163,y,w:37,d:len,l},o);
 const MICRO = y => ({t:'micro',x:166,y,w:34,d:46,z:90});
-const RIGHT = [R(40,60,'Alacena','tall'),R(100,54,'Café'),MICRO(104),PANEL];
+const RIGHT = [R(40,60,'Alacena','tall'),R(100,54,'Microondas'),MICRO(104),PANEL];
 const UPPERS = [U(0,30),HOOD(30),U(90,60),U(150,74),{t:'led',x:30,y:90,w:5,d:134}];
 
 /* ---------- distribuciones ---------- */
@@ -34,29 +34,31 @@ const LAYOUTS = [
  cost:[]},
 
 {id:'F1',ver:'1',name:'Fase 1 · Cocina lineal nueva',kicker:'Fase 1 · con los arcos y la lavadora',divider:'wall',door:'none',rec:true,
- desc:'Se quita el mesón de obra y se hace una cocina de 224 cm y 60 cm de fondo: especiero, estufa empotrada con campana, cajones y el lavaplatos de acero de ahora, en el mismo sitio. A la derecha, una alacena de 37 cm y un mueble bajo para el café y el microondas, bajo el cuadro eléctrico. La basura va en la cocina, en el mueble entre la estufa y el lavaplatos: dos canecas extraíbles justo debajo de la zona de picar. En el patio, la lavadora se queda y al fondo va un mueble bajo de 60 × 60 solo para los productos de limpieza.',
- pros:['Fondo estándar de 60 cm: caben cajones y una estufa empotrada.','El lavaplatos de acero se reaprovecha y no se mueve: no hay que tocar la fontanería.','La alacena recoge todo lo que ahora está en el carrito y en el mueble de madera.','La basura queda escondida bajo la zona de picar: se barren los restos directamente a la caneca.','Los productos de limpieza quedan aparte, en el patio, lejos de la comida.','Todo está pensado para ampliarse en la fase 2 sin tirar casi nada.'],
+ strip:{head:'Se quita el mesón de obra. Cocina lineal nueva de 224 cm y 60 cm de fondo.',walls:[{n:'Pared izquierda · 224 cm',it:[['Especiero','30','b'],['Estufa + campana','60','a'],['Picar · 3 cajones','60','b'],['Lavaplatos + basura','60','b'],['Tapa','14','b']]},{n:'Pared derecha',it:[['Nevera','70','a'],['Microondas','54','b'],['Alacena alta','60','t']]},{n:'Patio · 139 cm',it:[['Lavadora','79','a'],['Limpieza','60','b']]}]},
+ desc:'Se quita el mesón de obra y se hace una cocina de 224 cm y 60 cm de fondo: especiero, estufa empotrada con campana, cajones y el lavaplatos de acero de ahora, en el mismo sitio. A la derecha, una alacena de 37 cm y un mueble bajo con el microondas encima, bajo el cuadro eléctrico. La basura va bajo el lavaplatos: un cajón arriba y un extraíble con dos canecas de 20–30 l. Entre la estufa y el lavaplatos, la zona de picar con tres cajones. En el patio, la lavadora se queda y al fondo va un mueble bajo de 60 × 60 solo para los productos de limpieza.',
+ pros:['Fondo estándar de 60 cm: caben cajones y una estufa empotrada.','El lavaplatos de acero se reaprovecha y no se mueve: no hay que tocar la fontanería.','La alacena recoge todo lo que ahora está en el carrito y en el mueble de madera.','Todo está pensado para ampliarse en la fase 2 sin tirar casi nada.'],
  cons:['Hay que demoler el mesón de obra (1–2 días, polvo).','El patio sigue separado y la luz natural no llega a la cocina.'],
- els:[L(0,30,'Especiero'),L(30,60,'Estufa'),HOB(30),L(90,60,'Basura'),L(150,60,'Lavaplatos'),SINK(150),L(210,14,''),...UPPERS,
+ els:[L(0,30,'Especiero'),L(30,60,'Estufa'),HOB(30),L(90,60,'Cajones'),L(150,60,'Lavaplatos + basura'),SINK(150),L(210,14,''),...UPPERS,
   ...RIGHT,F,WASH,HEAT,DRAIN,
-  {t:'base',x:79,y:267,w:60,d:60,l:'Limpieza',f:'-y'}],
- cost:[['dem_obra',1],['cab_ml',2.24],['cab_tall',1],['cab_shallow_ml',0.55],['cab_base_ml',0.6],['cubos',1],['org_limp',1],['wt_stone',2.8],['wt_lam',1],
-  ['sink',1,true],['tap',1],['hob',1],['hood',1],['inst_hood',1],['p_gas',1],['rev_gas',1],['p_elec',3],['inst_cocina',1],
-  ['tile_wall',2.5],['mo_ench',2.5],['adh',2.5],['led_bar',2],['panel_led',2],['mo_techo',4.5],['mo_pint',14],['paint_g',2],['estuco',1],['resane',1],
-  ['rejunte',1],['seal',1],['mo_ladr',1],['rail',1],['hamper',1],['jars',1]]},
+  {t:'base',x:79,y:267,w:60,d:60,l:'Limpieza',f:'-y'},{t:'tools',x:133,y:240,w:6,d:24}],
+ cost:[['dem_obra',1],['cab_ml',2.1],['tapa_rem',1],['cab_tall',1],['cab_shallow_ml',0.55],['cab_base_ml',0.6],['cubos',1],['org_limp',1],['wt_stone',2.8],['wt_lam',1],
+  ['sink',1,true],['tap',1,true],['hob',1],['hood',1],['inst_hood',1],['p_gas',1],['rev_gas',1],['p_elec',3],['inst_cocina',1],['horno',1,'opt'],['inst_horno',1,'opt'],
+  ['tile_wall',2.5],['mo_ench',2.5],['adh',2.5],['led_bar',1],['panel_led',1],['mo_pint',14],['paint_g',2],['estuco',1],['resane',1],
+  ['seal',1],['mo_ladr',1],['rail',1],['jars',1]]},
 
 {id:'F2',ver:'2',name:'Fase 2 · Cocina en U hasta el ladrillo',kicker:'Fase 2 · sin el arco del patio y sin lavadora',divider:'open',door:'none',rec:true,
- desc:'La lavadora sube a la terraza, el calentador pasa a la pared izquierda del patio y se derriba la pared del arco (60 + 78 cm). El lavaplatos de acero y la basura se quedan donde están. El mesón de la izquierda sigue hasta el fondo y gira en la pared de ladrillo: el mueble de limpieza del patio pasa a la línea izquierda y se añaden un rincón y un mueble de cajones de 79 cm bajo el ladrillo.',
+ strip:{head:'Se derriba la pared del arco y el mesón sigue en U hasta el ladrillo.'},
+ desc:'La lavadora sube a la terraza, el calentador pasa a la pared izquierda del patio y se derriba la pared del arco (60 + 78 cm). El lavaplatos de acero y la basura se quedan donde están. El mesón de la izquierda sigue hasta el fondo y gira en la pared de ladrillo: el mueble de limpieza del patio se queda en su sitio y pasa a formar parte de la U, y se añaden un rincón ciego de 117 cm con bandejas de media luna y un extraíble estrecho de 19 cm.',
  pros:['≈4,5 m lineales de mesón: más del doble que ahora.','El lavaplatos no se mueve: no hay fontanería nueva en la cocina.','Se reaprovecha todo lo de la fase 1: muebles, mesón, estufa, campana, alacenas, lavaplatos y grifería.','La luz del patio y el ladrillo a la vista entran en la cocina.'],
  cons:['Necesita ingeniero y, probablemente, licencia.','Si la pared es portante, solo se puede hacer con viga (y el costo sube).','Hay que trasladar el calentador y montar la lavadora en la terraza.'],
- els:[L(0,30,'Especiero'),L(30,60,'Estufa'),HOB(30),L(90,60,'Basura'),L(150,60,'Lavaplatos'),SINK(150),L(210,60,'Limpieza (del patio)'),L(270,57,'Rincón'),
-  {t:'base',x:60,y:267,w:79,d:60,l:'Cajones',f:'-y'},
+ els:[L(0,30,'Especiero'),L(30,60,'Estufa'),HOB(30),L(90,60,'Cajones'),L(150,60,'Lavaplatos + basura'),SINK(150),L(210,117,'Rincón · media luna'),
+  {t:'base',x:60,y:267,w:19,d:60,l:'',f:'-y'},{t:'base',x:79,y:267,w:60,d:60,l:'Limpieza',f:'-y'},
   ...UPPERS,
   ...RIGHT,F,HEATM(0,282,22,40)],
- cost:[['ingeniero',1],['dem_mur',1],['biga',1,true],['licencia',1,true],['mou_heat',1],['terraza',1],['cubierta_t',1],['anular',1],['resane',2],
+ cost:[['ingeniero',1],['dem_mur',1],['biga',1,true],['licencia',1,true],['mou_heat',1],['terraza',1],['sell_teja',1],['anular',1],['resane',2],
   ['franja',1],['p_elec',3],['rev_gas',1],
-  ['cab_base_ml',1.36],['corner',1],['mover_mod',1],['wt_stone',1.85],['inst_cocina',0.5],
-  ['tile_wall',1.2],['mo_ench',1.2],['adh',1.2],['mo_techo',1.3],['mo_pint',6],['paint_g',1],['estuco',1],['led_bar',1],['panel_led',1],['plants',1]]}
+  ['cab_base_ml',1.36],['corner',1],['wt_stone',1.85],['inst_cocina',0.5],
+  ['tile_wall',1.2,'opt'],['mo_ench',1.2,'opt'],['adh',1.2,'opt'],['mo_pint',6],['paint_g',1],['estuco',1],['plants',1]]}
 ];
 
 /* ---------- precios (COP). st: v=verificado, p=parcial, e=estimado ---------- */
@@ -81,31 +83,35 @@ const ITEMS = {
  mo_techo:{n:'Raspar el graniplast del techo y estucar liso',s:'Pintor',u:'m²',lo:25000,hi:45000,st:'e'},
  mo_ladr:{n:'Limpiar el salitre y sellar el ladrillo a la vista (jornal)',s:'Oficial',u:'trabajo',lo:120000,hi:250000,st:'e'},
  rejunte:{n:'Limpieza a fondo y rejunte epóxico del piso de la cocina',s:'Enchapador',u:'trabajo',lo:300000,hi:600000,st:'p',url:HC('214284')},
+ sell_teja:{n:'Sellar las juntas de la teja traslúcida del patio (silicona de exterior + jornal)',s:'Oficial',u:'trabajo',lo:100000,hi:250000,st:'e'},
  terraza:{n:'Lavadora en la terraza: agua, desagüe y toma con protección diferencial',s:'Plomero + electricista',u:'trabajo',lo:500000,hi:1200000,st:'e'},
  cubierta_t:{n:'Tejadillo de policarbonato para la lavadora (≈1,5 m²)',s:'Homecenter + oficial',u:'trabajo',lo:300000,hi:800000,st:'e',url:HC('238910')},
  cab_ml:{n:'Cocina a medida en melamina RH: bajos + alacenas altas',s:'Carpintero local',u:'m lineal',lo:1200000,hi:2200000,st:'e',url:'https://cuantomecuesta.com/co/cocina-integral/'},
  cab_base_ml:{n:'Muebles bajos a medida en melamina RH',s:'Carpintero local',u:'m lineal',lo:750000,hi:1300000,st:'e'},
  cab_shallow_ml:{n:'Mueble bajo de 37 cm de fondo a medida',s:'Carpintero local',u:'m lineal',lo:600000,hi:1000000,st:'e'},
  cab_tall:{n:'Alacena alta a medida 60 × 37 × 210',s:'Carpintero local',u:'unidad',lo:900000,hi:1600000,st:'e'},
- corner:{n:'Herraje de rincón (carrusel o canasta extraíble)',s:'Carpintero / Homecenter',u:'unidad',lo:150000,hi:400000,st:'e'},
- cubos:{n:'Cubos de basura extraíbles para mueble de 60 (2 × 20–30 l)',s:'Homecenter / Mercado Libre',u:'juego',lo:150000,hi:350000,st:'e'},
+ corner:{n:'Herraje de media luna para el rincón ciego (bandejas que giran y salen)',s:'Carpintero',u:'juego',lo:400000,hi:1200000,st:'e'},
+ cubos:{n:'Extraíble con 2 canecas de 20–30 l para el mueble del lavaplatos (60 cm)',s:'Homecenter / Mercado Libre',u:'juego',lo:150000,hi:350000,st:'e'},
  org_limp:{n:'Mueble de limpieza: organizador de puerta + soporte de pared para escoba y trapero',s:'Homecenter / IKEA',u:'juego',lo:40000,hi:120000,st:'e'},
  mover_mod:{n:'Trasladar el mueble de limpieza del patio a la línea izquierda',s:'Carpintero local',u:'trabajo',lo:100000,hi:250000,st:'e'},
  wt_stone:{n:'Mesón de cuarzo o granito, cortado y colocado',s:'Marmolería local',u:'m lineal',lo:450000,hi:900000,st:'e',url:HC('319462')},
- wt_lam:{n:'Mesón laminado EKBACKEN para el mueble del patio',s:'IKEA',u:'unidad',lo:260000,hi:360000,st:'p',url:IK('ekbacken-superficie-de-cocina-meson-efecto-roble-claro-laminado-50633811')},
- anular:{n:'Anular las tomas de agua, desagüe y luz de la lavadora en el patio',s:'Plomero + electricista',u:'trabajo',lo:120000,hi:300000,st:'e'},
+ wt_lam:{n:'Mesón del mueble del patio en melamina RH o postformado, del mismo carpintero',s:'Carpintero local',u:'unidad',lo:80000,hi:200000,st:'e'},
+ anular:{n:'Anular las tomas de agua, desagüe y luz de la lavadora en el patio + tapa hermética desmontable en el sifón del piso',s:'Plomero + electricista',u:'trabajo',lo:140000,hi:360000,st:'e'},
  sink:{n:'Lavaplatos nuevo Socoda 53 × 43 (solo si el de acero no sale entero)',s:'Homecenter',u:'unidad',lo:132900,hi:132900,st:'p',url:HC('258493')},
- tap:{n:'Grifería Corona Cusco monocontrol',s:'Homecenter',u:'unidad',lo:133900,hi:133900,st:'p',url:HC('645535')},
+ tap:{n:'Grifería nueva Corona Cusco monocontrol (solo si la actual no sirve)',s:'Homecenter',u:'unidad',lo:133900,hi:133900,st:'p',url:HC('645535')},
  hob:{n:'Estufa empotrable gas natural Mabe PM6044ENA0, 60 cm',s:'Homecenter',u:'unidad',lo:329900,hi:329900,st:'v',url:'https://www.homecenter.com.co/homecenter-co/product/679461/estufa-empotrable-4-puestos-60x43-cm-gas-natural-inoxidable-pm6044ena0/679461/'},
- hood:{n:'Campana Mabe CM6040XV0, 60 cm',s:'Homecenter',u:'unidad',lo:259900,hi:259900,st:'v',url:'https://www.homecenter.com.co/homecenter-co/product/321857/campana-extractora-de-pared-60cm-mabe-cm6040xv0-motor-turbo-inoxidable/321857/'},
+ tapa_rem:{n:'Tapa de remate de 14 cm atornillada al final del mesón (se quita en la fase 2)',s:'Carpintero local',u:'unidad',lo:40000,hi:80000,st:'e'},
+ horno:{n:'Horno empotrable a gas natural Haceb H60EEVAL005, 60 cm, 67 l, con grill (precio de oferta hasta el 1/1/2027; normal 979.900)',s:'Homecenter',u:'unidad',lo:819900,hi:979900,st:'p',url:HC('706690')},
+ inst_horno:{n:'Conexión de gas del horno, prueba de hermeticidad y enchufe de 120 V en el mueble',s:'Gasista certificado + electricista',u:'trabajo',lo:150000,hi:400000,st:'e'},
+ hood:{n:'Campana Mabe CM6040XV0, 60 cm, en modo recirculación con filtro de carbón (comprobar que lo trae)',s:'Homecenter',u:'unidad',lo:259900,hi:259900,st:'v',url:'https://www.homecenter.com.co/homecenter-co/product/321857/campana-extractora-de-pared-60cm-mabe-cm6040xv0-motor-turbo-inoxidable/321857/'},
  tile_wall:{n:'Cerámica de pared (de plana 30 × 60 a tipo metro)',s:'Homecenter / Corona',u:'m²',lo:36900,hi:105000,st:'p',url:HC('601421')},
- franja:{n:'Piso donde estaba el muro (franja de 13 × 138 cm) + rejunte del patio',s:'Enchapador',u:'trabajo',lo:120000,hi:300000,st:'e'},
+ franja:{n:'Piso donde estaba el muro macizo (13 × 60 cm, queda bajo el mueble de limpieza): baldosa parecida',s:'Enchapador',u:'trabajo',lo:60000,hi:150000,st:'e'},
  adh:{n:'Pegante y boquilla',s:'Homecenter',u:'m²',lo:12000,hi:25000,st:'e',url:HC('351627')},
  paint_g:{n:'Pintuco Viniltex Baños y Cocinas, galón',s:'Homecenter',u:'galón',lo:105900,hi:124900,st:'p',url:HC('48898')},
  estuco:{n:'Estuco plástico Karson 14 kg',s:'Homecenter',u:'unidad',lo:39900,hi:39900,st:'p',url:HC('439791')},
  seal:{n:'Hidrófugo Pintuco Siliconite para el ladrillo, galón',s:'Homecenter',u:'galón',lo:128900,hi:128900,st:'p',url:HC('334228')},
- led_bar:{n:'Barra LED MITTLED 80 cm + cable FÖRNIMMA',s:'IKEA',u:'unidad',lo:145000,hi:145000,st:'v',url:IK('mittled-barra-iluminacion-led-para-cocina-regulacion-intensidad-luminosa-blanco-30543406')},
- panel_led:{n:'Panel LED empotrable 24 W (pedir la versión de luz cálida)',s:'Homecenter',u:'unidad',lo:29900,hi:29900,st:'p',url:HC('917556')},
+ led_bar:{n:'Perfil de aluminio con cinta LED cálida (3000 K) bajo las alacenas de 60 y 74 cm, con fuente e interruptor, colocado por el carpintero',s:'Carpintero / electricista',u:'juego',lo:150000,hi:350000,st:'e'},
+ panel_led:{n:'Plafón LED redondo de sobreponer Sylvania 24 W, 3000 K, 1680 lm, 23 cm',s:'Homecenter',u:'unidad',lo:24900,hi:24900,st:'p',url:'https://www.homecenter.com.co/homecenter-co/product/758900/led-panel-rd-24w-ww-mv-sobreponer-100-240v-1680-lm-3000k/758900/'},
  shelf_wood:{n:'Repisa flotante 60 × 25 madera natural',s:'Homecenter',u:'unidad',lo:79900,hi:79900,st:'v',url:'https://www.homecenter.com.co/homecenter-co/product/319658/repisa-flotante-60x25x38cm-madera-natural/491006/'},
  rail:{n:'Barra HULTARP 60 cm + 5 ganchos',s:'IKEA',u:'unidad',lo:37980,hi:37980,st:'p',url:IK('hultarp-barra-para-cocina-negro-00448769')},
  hamper:{n:'Cesto de ropa FYLLEN 79 l',s:'IKEA',u:'unidad',lo:49990,hi:49990,st:'p',url:IK('fyllen-cesta-para-ropa-blanco-60522049')},
@@ -116,13 +122,14 @@ const ITEMS = {
 /* ---------- materiales elegidos (con alternativa) ---------- */
 const MATERIALS = [
  {cat:'Muebles',pick:'Carpintero a medida en melamina RH',why:'Se ajusta a las medidas raras de la cocina y al cuadro eléctrico, y es lo más razonable en Colombia. Bajos en roble claro con cajones, alacenas en blanco hueso.',alt:'Módulos Homecenter (Madesa, Rta): más baratos, pero no suman 224 cm y quedan huecos. IKEA METOD: el mejor herraje, pero casi el doble de precio en Colombia.',url:'https://cuantomecuesta.com/co/cocina-integral/'},
- {cat:'Mesón',pick:'Cuarzo crema, 2 cm, canto recto',why:'Claro y uniforme, no absorbe manchas y hace la cocina más grande. En la fase 2 se añade una pieza desde el final del mesón hasta el ladrillo: hay que pedir a la marmolería el mismo material y guardar el contacto.',alt:'Granito liso de un solo tono (negro absoluto o blanco), más barato y resistente al calor. Laminado EKBACKEN de IKEA si hay que ahorrar.',url:HC('515666')},
+ {cat:'Mesón',pick:'Cuarzo crema, 2 cm, canto recto',why:'Claro y uniforme, no absorbe manchas y hace la cocina más grande. En la fase 2 se añade una pieza desde el final del mesón hasta el ladrillo: hay que pedir a la marmolería el mismo material y guardar el contacto.',alt:'<b>A valorar:</b> granito liso de un solo tono (negro absoluto o blanco), más barato y resistente al calor. Pedir a la marmolería el precio de los dos. Laminado EKBACKEN de IKEA si hay que ahorrar.',url:HC('515666')},
  {cat:'Salpicadero',pick:'Cerámica tipo metro blanca, en vertical, con boquilla beige',why:'Clásica y luminosa; en vertical parece que el techo es más alto.',alt:'Cerámica plana blanca 30 × 60 (la más barata).',url:HC('601421')},
  {cat:'Estufa y campana',pick:'Estufa empotrable Mabe de 60 cm + campana Mabe de 60 cm',why:'Barata y robusta; la estufa empotrada elimina el escalón. La campana es imprescindible: la cocina no tiene ventana cerca del fuego.',alt:'Haceb de vidrio negro (839.900) para que haga juego con la nevera.',url:'https://www.homecenter.com.co/homecenter-co/product/679461/estufa-empotrable-4-puestos-60x43-cm-gas-natural-inoxidable-pm6044ena0/679461/'},
- {cat:'Piso',pick:'Se queda el de ahora, en las dos fases: limpieza a fondo y rejunte',why:'Está entero y es el mismo en la cocina y en el patio: al tirar la pared sigue continuo. Solo hay que poner baldosa en la franja donde estaba el muro.',alt:'Si algún día se cambia: porcelanato 60 × 60 claro, puesto encima del actual.'},
- {cat:'Techo',pick:'Raspar el graniplast y estucar liso, blanco mate',why:'Más luz reflejada. Antes hay que revisar la grieta.',alt:'Cielo raso de drywall con spots (pierdes 10 cm de altura).'},
- {cat:'Luz',pick:'Barras LED bajo las alacenas + plafón LED cálido',why:'La luz cae donde cortas y no haces sombra con el cuerpo.',alt:'Riel de spots.',url:IK('mittled-barra-iluminacion-led-para-cocina-regulacion-intensidad-luminosa-blanco-30543406')},
- {cat:'Ladrillo del patio',pick:'Limpiar el salitre y sellar con hidrófugo mate',why:'Es lo más bonito de la casa. En la fase 2 queda detrás del mueble de cajones y hace de salpicadero (no hay agua ahí).',alt:'Pañetar y pintar de blanco (pierde carácter).',url:HC('334228')},
+ {cat:'Horno (opcional)',pick:'Haceb H60EEVAL005 a gas natural, 60 cm, 67 l, con grill',why:'Si se quiere horno, mejor en la fase 1: el carpintero hace el hueco y el gasista conecta estufa y horno a la vez. Se pierden los 2 cajones de ollas bajo la estufa. Ver en el 3D con el botón «Horno bajo la estufa».',alt:'Eléctrico Challenger HE 2502 (829.900, 52 l): necesita un circuito propio de 15–20 A.',url:HC('706690')},
+ {cat:'Piso',pick:'Se queda el de ahora, en las dos fases: solo limpieza a fondo',why:'Está entero y es el mismo en la cocina y en el patio: al tirar la pared sigue continuo. Solo hay que poner una baldosa parecida en el trozo de 13 × 60 cm donde estaba el muro macizo, que queda bajo un mueble.',alt:'Si algún día se cambia: porcelanato 60 × 60 claro, puesto encima del actual.'},
+ {cat:'Techo',pick:'Se queda como está',why:'El graniplast está bien: no se toca.',alt:'—'},
+ {cat:'Luz',pick:'Un plafón LED redondo de sobreponer, cálido, en el punto de luz actual + perfil LED bajo las alacenas',why:'El techo no tiene hueco para empotrar. Bajo las alacenas, la luz cae donde cortas y no haces sombra con el cuerpo. En la fase 2 no se añade luz.',alt:'Lámparas LED recargables de 60 cm (Homecenter, unos 60.000 c/u): más baratas, pero hay que cargarlas y la de 74 cm queda corta.',url:'https://www.homecenter.com.co/homecenter-co/product/758900/led-panel-rd-24w-ww-mv-sobreponer-100-240v-1680-lm-3000k/758900/'},
+ {cat:'Ladrillo del patio',pick:'Limpiar el salitre y sellar con hidrófugo mate',why:'Es lo más bonito de la casa. En la fase 2 queda detrás del mueble de limpieza y hace de salpicadero (no hay agua ahí).',alt:'Pañetar y pintar de blanco (pierde carácter).',url:HC('334228')},
  {cat:'Arcos',pick:'Fase 1: se mantienen los dos. Fase 2: desaparece el del patio',why:'El arco del comedor se queda siempre y enmarca la entrada.',alt:'—'},
  {cat:'Calentador',pick:'Fase 1: se queda. Fase 2: a la pared izquierda del patio',why:'Está colgado en la pared del arco, que es la que se derriba.',alt:'Calentador de tiro forzado o trasladarlo a la terraza (1,0–2,5 M COP, estimado).'}
 ];
@@ -133,11 +140,11 @@ const STYLES = {
 };
 
 function costOf(layout){
-  let lo=0,hi=0,clo=0,chi=0;const rows=[];
+  let lo=0,hi=0,clo=0,chi=0,olo=0,ohi=0;const rows=[];
   for(const [id,q,cond] of layout.cost){const it=ITEMS[id];if(!it)continue;
     const a=it.lo*q,b=it.hi*q;rows.push({id,q,cond,it,lo:a,hi:b});
-    if(cond){clo+=a;chi+=b}else{lo+=a;hi+=b}}
-  return {rows,lo,hi,clo,chi,contLo:lo*0.1,contHi:hi*0.15,totLo:lo*1.1,totHi:hi*1.15};
+    if(cond==='opt'){olo+=a;ohi+=b}else if(cond){clo+=a;chi+=b}else{lo+=a;hi+=b}}
+  return {rows,lo,hi,clo,chi,olo,ohi,contLo:lo*0.1,contHi:hi*0.15,totLo:lo*1.1,totHi:hi*1.15};
 }
 
 /* ---------- plano SVG ---------- */
@@ -178,7 +185,7 @@ function plan(layout){
   for(const e of uppers){const x=e.x,y=Y(e.y+e.d);
     if(e.t==='panel'){P.push(`<rect x="${x-3}" y="${y}" width="6" height="${e.d}" fill="#e0b84a"/><text x="${x-6}" y="${y+e.d/2}" font-size="5" text-anchor="middle" fill="#a07c12" transform="rotate(-90 ${x-6} ${y+e.d/2})">cuadro</text>`);continue}
     if(e.t==='heater'){const cx=x+e.w/2,cy=y+e.d/2,rot=e.d>e.w?`transform="rotate(-90 ${cx} ${cy})"`:'';P.push(`<rect x="${x}" y="${y}" width="${e.w}" height="${e.d}" fill="#fbe9e7" fill-opacity=".6" stroke="#c0504d" stroke-width="1" stroke-dasharray="2 1.5"/><text x="${cx}" y="${cy}" font-size="5" fill="#c0504d" text-anchor="middle" dominant-baseline="middle" ${rot}>${e.moved?'calent. nuevo':'calentador'}</text>`);continue}
-    if(e.t==='led'||e.t==='rail'||e.t==='line')continue;
+    if(e.t==='led'||e.t==='rail'||e.t==='line'||e.t==='tools')continue;
     const dash=e.t==='hood'?'1.5 1.5':'4 2';
     P.push(`<rect x="${x}" y="${y}" width="${e.w}" height="${e.d}" fill="none" stroke="var(--pupper,#b4562f)" stroke-width="0.9" stroke-dasharray="${dash}"/>`);
     if(e.t==='hood')P.push(`<path d="M${x} ${y} L${x+e.w} ${y+e.d} M${x+e.w} ${y} L${x} ${y+e.d}" stroke="var(--pupper,#b4562f)" stroke-width="0.5"/>`);

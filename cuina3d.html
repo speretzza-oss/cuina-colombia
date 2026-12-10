@@ -56,6 +56,17 @@ body{padding-top:0!important}
 #view.vert #lbl{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
 #view.vert #lbl::after{left:0;right:0;top:50%;bottom:auto;width:auto;height:3px;margin:-1.5px 0 0}
 </style>
+<style id="m-nav">
+@media (max-width:640px){
+  .topnav{padding:6px 12px;margin-left:-16px;margin-right:-16px}
+  .topnav .brand{display:none}
+  .topnav nav{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+  .topnav nav a{justify-content:center;min-height:34px;padding:4px 6px;font-size:.92rem}
+  .topnav nav a:last-child{grid-column:span 2}
+  .mhint{display:block!important}
+}
+.mhint{display:none}
+</style>
 </head>
 <body>
 <script>document.documentElement.classList.add("locked");try{if(localStorage.getItem("menjador-ok")==="1")document.documentElement.classList.remove("locked")}catch(e){}</script>
@@ -65,7 +76,7 @@ async function h(t){const d=await crypto.subtle.digest("SHA-256",new TextEncoder
 f.addEventListener("submit",async e=>{e.preventDefault();const v=document.getElementById("gatePw").value.trim();let ok=false;try{ok=(window.crypto&&crypto.subtle)?(await h(v))===H:btoa(v)==="SGFiaWJp"}catch(_){try{ok=btoa(v)==="SGFiaWJp"}catch(__){ok=false}}
 if(ok){try{localStorage.setItem("menjador-ok","1")}catch(_){}document.documentElement.classList.remove("locked");window.dispatchEvent(new Event("resize"))}else{document.getElementById("gateErr").textContent="Contraseña incorrecta."}})})();</script>
 
-<header class="topnav"><a class="brand" href="index.html">Plan de la cocina</a><nav aria-label="Secciones"><a href="index.html">Inicio</a><a href="cuina3d.html" aria-current="page">3D</a><a href="presupuesto.html">Presupuesto</a></nav></header>
+<header class="topnav"><a class="brand" href="index.html">Plan de la cocina</a><nav aria-label="Secciones"><a href="index.html">Inicio</a><a href="ahora.html">Ahora</a><a href="fase1.html">Fase 1</a><a href="fase2.html">Fase 2</a><a href="obra.html">Obra</a><a href="cuina3d.html" aria-current="page">3D</a><a href="presupuesto.html">Presupuesto</a></nav></header>
 
 <div class="wrap">
   <div><div class="eyebrow">2,00 × 2,24 m + patio · cómo está ahora, fase 1 y fase 2</div><h1 style="margin-top:8px">Cocina en 3D</h1></div>
@@ -73,6 +84,7 @@ if(ok){try{localStorage.setItem("menjador-ok","1")}catch(_){}document.documentEl
     <label class="grp"><span>Fase</span><select id="lay"></select></label>
     <div class="grp"><span>Estilo</span><div class="btns" id="sty"></div></div>
     <div class="grp"><span>Comparar</span><div class="btns"><button class="chip" id="cmpBtn" aria-pressed="false">Antes / después</button></div></div>
+    <div class="grp"><span>Opcional</span><div class="btns"><button class="chip" id="ovBtn" aria-pressed="false">Horno bajo la estufa</button><button class="chip" id="cerBtn" aria-pressed="true" title="Solo cambia la fase 2">F2: cerámica sobre el ladrillo</button></div></div>
     <div class="grp"><span>Vista</span><div class="btns" id="vw">
       <button class="chip" aria-pressed="true" data-v="3d">3D</button><button class="chip" aria-pressed="false" data-v="top">Planta</button><button class="chip" aria-pressed="false" data-v="door">Desde el arco</button><button class="chip" aria-pressed="false" data-v="back">Desde el patio</button></div></div>
   </div>
@@ -94,7 +106,7 @@ const C=window.CUINA;const view=document.getElementById('view');
 if(!window.THREE||!THREE.OrbitControls){document.getElementById('err').hidden=false;return}
 const fmt=n=>(n/1e6).toLocaleString('es-CO',{maximumFractionDigits:1,minimumFractionDigits:1});
 const HGT=240;
-let style='calid',layoutId=(location.hash||'#F1').slice(1),mode='3d',cmp=false;
+let style='calid',layoutId=(location.hash||'#F1').slice(1),mode='3d',cmp=false,horno=new URLSearchParams(location.search).has('horno'),sinCer=new URLSearchParams(location.search).get('ceramica')!=='si';
 if(layoutId.startsWith('comparar-')){cmp=true;layoutId=layoutId.slice(9)}
 if(!C.LAYOUTS.some(l=>l.id===layoutId))layoutId='F1';
 
@@ -170,7 +182,7 @@ function build(L){
   // frontal (rajola) darrere de les encimeres noves
   if(isNew){const sp=new THREE.MeshStandardMaterial({map:subwayTex(S.splash),roughness:.4});sp.map.repeat.set(1,1);
     for(const e of L.els){if(e.t!=='base')continue;const f=facing(e);
-      if(f==='+x')box(0,e.y,0.8,e.d,90,55,sp,false);if(f==='-x')box(199.2,e.y,0.8,e.d,90,55,sp,false);
+      if(f==='+x'){const y1=(sinCer&&L.id==='F2')?Math.min(e.y+e.d,224):e.y+e.d;if(y1>e.y)box(0,e.y,0.8,y1-e.y,90,55,sp,false)}if(f==='-x')box(199.2,e.y,0.8,e.d,90,55,sp,false);
       if(f==='+y')box(e.x,0,e.w,0.8,90,55,sp,false)}}
   // elements
   if(L.id==='A0'&&window.AHORA){window.AHORA({box,M,group,HGT,
@@ -181,7 +193,11 @@ function build(L){
     switch(e.t){
       case 'base':{const top=isNew?mats.top:(L.id==='A1'||L.id==='B7'?M('#d9d4cc',{roughness:.4}):mats.granet);
         box(e.x+0.3,e.y+0.3,e.w-0.6,e.d-0.6,10,76,mats.front);box(e.x+2,e.y+2,e.w-4,e.d-4,0,10,mats.black,false);
-        box(e.x,e.y,e.w,e.d,86,4,top);if(e.d>20&&e.w>20)handle(e,80,0);break}
+        box(e.x,e.y,e.w,e.d,86,4,top);if(e.d>20&&e.w>20)handle(e,80,0);
+        if(horno&&e.l==='Estufa'&&L.id!=='A0'){// horno empotrable opcional: frente de vidrio negro, ventana y manija
+          const fx=e.x+e.w;box(fx-0.2,e.y+1,1.4,e.d-2,26,59,M('#151515',{roughness:.15,metalness:.3}));box(fx+1.1,e.y+10,0.4,e.d-20,36,30,M('#3a3f44',{roughness:.05,metalness:.6}),false);
+          box(fx+1.6,e.y+6,1.6,e.d-12,77,1.6,mats.steel,false);box(fx+1.1,e.y+4,0.5,e.d-8,79.5,4,M('#2a2a2a'),false)}
+        break}
       case 'tall':box(e.x+0.3,e.y+0.3,e.w-0.6,e.d-0.6,10,200,mats.tall);box(e.x+2,e.y+2,e.w-4,e.d-4,0,10,mats.black,false);handle(e,95,0);break;
       case 'wallc':box(e.x+0.3,e.y+0.3,e.w-0.6,e.d-0.6,145,72,mats.upper);handle(e,148,0);break;
       case 'shelf':box(e.x,e.y,e.w,e.d,e.z,3,mats.wood);break;
@@ -209,16 +225,45 @@ function build(L){
       case 'plant':{const pz=e.z||0;box(e.x+e.w*.2,e.y+e.d*.2,e.w*.6,e.d*.6,pz,25,mats.pot);const s=new THREE.Mesh(new THREE.SphereGeometry(e.w*.55,12,10),mats.plant);s.position.set(e.x+e.w/2,pz+25+e.w*.4,-(e.y+e.d/2));s.castShadow=true;group.add(s);break}
       case 'line':for(let k=0;k<4;k++)box(e.x,e.y+k*8,e.w,0.6,e.z,0.6,mats.black,false);break;
       case 'rail':box(e.x,e.y,e.w,e.d,e.z,1.5,mats.black,false);break;
+      case 'tools':{// escoba y trapero colgados en el soporte de pared
+        box(e.x+3,e.y,2,e.d,150,4,mats.black,false);
+        box(e.x+2,e.y+4,2,2,35,118,mats.wood,false);box(e.x+1,e.y-3,4,16,20,15,M('#2b2b2b',{roughness:.9}),false);
+        box(e.x+2,e.y+17,2,2,40,113,M('#c9ccce',{metalness:.4}),false);box(e.x,e.y+14,6,8,10,30,M('#e4e1d8',{roughness:1}),false);break}
       case 'led':break;
     }
   }
   // plantes decoratives a les opcions noves
   if(isNew&&L.ver!=='0'){const sh=L.els.find(e=>e.t==='shelf'&&e.y>280);if(sh){const p={x:sh.x+8,y:sh.y+2,w:18,d:18,z:sh.z+3};
     box(p.x+4,p.y+4,10,10,p.z,14,mats.pot);const s=new THREE.Mesh(new THREE.SphereGeometry(11,10,8),mats.plant);s.position.set(p.x+9,p.z+22,-(p.y+9));group.add(s)}}
-  // lo único que queda fuera en la cocina nueva: tabla de picar, frutero y cafetera
-  if(isNew){box(2,96,2,32,90,42,mats.wood);const fb=new THREE.Mesh(new THREE.CylinderGeometry(9,6,6,18),M('#efe9df'));fb.position.set(40,93,-120);group.add(fb);
-    for(let i=0;i<4;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(3,10,8),M(i%2?'#f08a24':'#7cc043'));s.position.set(37+i*2,97,-(118+i%2*4));group.add(s)}
-    const cm=new THREE.Mesh(new THREE.CylinderGeometry(6,6,26,16),M('#1d1d1f',{roughness:.3}));cm.position.set(40,103,-140);group.add(cm)}
+  // lo único que queda fuera en la cocina nueva: la cafetera italiana, sobre el fuego delantero de la estufa
+  if(isNew){const hob=L.els.find(e=>e.t==='hob');if(hob){
+    const cx=hob.x+hob.w*.7,cy=hob.y+hob.d*.72,z0=92.3,alu=M('#c3c6ca',{roughness:.35,metalness:.6}),blk=M('#1d1d1f',{roughness:.5});
+    const add=(g,m,y,ry)=>{const o=new THREE.Mesh(g,m);o.position.set(cx,y,-cy);if(ry)o.rotation.y=ry;o.castShadow=true;group.add(o);return o};
+    add(new THREE.CylinderGeometry(4.2,5.2,8,8),alu,z0+4,Math.PI/8);          // depósito de agua (octogonal)
+    add(new THREE.CylinderGeometry(3.4,4.2,1.6,8),alu,z0+8.8,Math.PI/8);      // cintura
+    add(new THREE.CylinderGeometry(5,3.4,8.5,8),alu,z0+13.8,Math.PI/8);       // jarra superior
+    add(new THREE.ConeGeometry(5,2.4,8),alu,z0+19.2,Math.PI/8);               // tapa
+    add(new THREE.SphereGeometry(1,8,6),blk,z0+20.8);                         // pomo
+    const sp=new THREE.Mesh(new THREE.ConeGeometry(1.2,3,6),alu);sp.position.set(cx,z0+16.5,-(cy+5.2));sp.rotation.x=-Math.PI/3;group.add(sp); // pico hacia la pared del fondo
+    const hd=new THREE.Mesh(new THREE.BoxGeometry(1.4,7,1.6),blk);hd.position.set(cx,z0+13.5,-(cy-6.2));hd.castShadow=true;group.add(hd);       // asa
+    const h1=new THREE.Mesh(new THREE.BoxGeometry(1.2,1.2,2.4),blk);h1.position.set(cx,z0+16.5,-(cy-5));group.add(h1);
+    const h2=new THREE.Mesh(new THREE.BoxGeometry(1.2,1.2,2.4),blk);h2.position.set(cx,z0+10.5,-(cy-5));group.add(h2);
+  }}
+  // fase 2: plantas en el rincón del patio, lejos del calentador (pared izquierda)
+  if(L.id==='F2'){
+    const potM=M('#b8653d',{roughness:.8}),leaf=['#4f8a3c','#6aa84f','#3f7a35'];
+    const herb=(x,y,r,h,c)=>{const pt=new THREE.Mesh(new THREE.CylinderGeometry(r,r*.8,h,16),potM);pt.position.set(x,90+h/2,-y);pt.castShadow=true;group.add(pt);
+      for(let i=0;i<7;i++){const sp=new THREE.Mesh(new THREE.SphereGeometry(r*.75,10,8),M(leaf[(i+c)%3],{roughness:.9}));
+        const a=i/7*Math.PI*2;sp.position.set(x+Math.cos(a)*r*.45,90+h+r*.35+(i%3)*2,-(y+Math.sin(a)*r*.45));sp.castShadow=true;group.add(sp)}};
+    herb(74,308,9,15,0);herb(97,312,7.5,13,1);
+    // maceta colgante en el ladrillo, junto al mueble de limpieza
+    box(109,325,2,2,178,6,mats.black,false);
+    const hp=new THREE.Mesh(new THREE.CylinderGeometry(7,5.5,11,16),M('#efe9df',{roughness:.6}));hp.position.set(110,166,-317);group.add(hp);
+    for(let i=0;i<9;i++){const len=14+(i%4)*7,a=i/9*Math.PI*2;const vine=new THREE.Mesh(new THREE.CylinderGeometry(.9,.6,len,6),M(leaf[i%3]));
+      vine.position.set(110+Math.cos(a)*6,166-len/2,-(317+Math.sin(a)*5));group.add(vine);
+      const lf=new THREE.Mesh(new THREE.SphereGeometry(2.4,8,6),M(leaf[(i+1)%3]));lf.position.set(110+Math.cos(a)*6.5,166-len,-(317+Math.sin(a)*5.5));group.add(lf)}
+    for(let i=0;i<6;i++){const sp=new THREE.Mesh(new THREE.SphereGeometry(4,10,8),M(leaf[i%3]));sp.position.set(110+Math.cos(i)*4,173+(i%2)*2,-(317+Math.sin(i)*3));group.add(sp)}
+  }
   return {g:group,w:walls};
 }
 
@@ -236,7 +281,7 @@ function info(L){const c=C.costOf(L);
   document.getElementById('k').textContent=`${L.id} · ${L.kicker}`;document.getElementById('t').textContent=L.name;
   document.getElementById('d').textContent=L.desc;
   document.getElementById('pc').innerHTML=`<li><b>A favor:</b> ${L.pros.join(' ')}</li><li><b>En contra:</b> ${L.cons.join(' ')}</li>`;
-  document.getElementById('price').textContent=L.cost.length?`${fmt(c.totLo)}–${fmt(c.totHi)} M COP${c.clo?` (+${fmt(c.clo)}–${fmt(c.chi)} M si hacen falta viga y licencia)`:''}`:'Punto de partida';
+  document.getElementById('price').textContent=L.cost.length?`${fmt(c.totLo)}–${fmt(c.totHi)} M COP${c.clo?` (+${fmt(c.clo)}–${fmt(c.chi)} M de partidas «si hace falta»)`:''}${c.olo&&((L.id==='F1'&&horno)||(L.id==='F2'&&!sinCer))?` · opcional (${L.id==='F1'?'horno':'cerámica'}): +${fmt(c.olo)}–${fmt(c.ohi)} M`:''}`:'Punto de partida';
   document.getElementById('pl').innerHTML=`<div class="eyebrow">Plano</div>${C.plan(L)}`;
 }
 
@@ -245,6 +290,10 @@ function setView(v,keep){mode=v;
   if(v==='top'){cam.fov=40;cam.position.set(95,760,-165);ctl.target.set(95,0,-166)}
   if(v==='door'){cam.fov=70;cam.position.set(165,160,25);ctl.target.set(80,100,-220)}
   if(v==='back'){cam.fov=70;cam.position.set(90,160,-318);ctl.target.set(100,95,-40)}
+  // pantallas estrechas (móvil): alejar la cámara o abrir el ángulo para que quepa la cocina entera
+  const k=Math.min(2.2,Math.max(1,1.3/cam.aspect));
+  if(k>1){if(v==='3d'||v==='top'){cam.position.sub(ctl.target).multiplyScalar(Math.pow(k,v==='top'?.35:.55)).add(ctl.target)}
+    else{cam.fov=Math.min(100,2*Math.atan(Math.tan(cam.fov*Math.PI/360)*k)*180/Math.PI)}}
   cam.updateProjectionMatrix();ctl.update();
 }
 const vert=()=>view.clientWidth<600;
@@ -263,7 +312,11 @@ function cull(){for(const w of allWalls){if(!w.n){w.m.visible=true;continue}tmp.
 // controls
 const sel=document.getElementById('lay');
 sel.innerHTML=C.LAYOUTS.map(l=>`<option value="${l.id}">${l.id} · ${l.name}</option>`).join('');sel.value=layoutId;
-const setHash=()=>history.replaceState(null,'','#'+(cmp?'comparar-':'')+layoutId);
+const setHash=()=>{const q=[];if(horno)q.push('horno=1');if(!sinCer)q.push('ceramica=si');history.replaceState(null,'',location.pathname+(q.length?'?'+q.join('&'):'')+'#'+(cmp?'comparar-':'')+layoutId)};
+const cerBtn=document.getElementById('cerBtn');cerBtn.setAttribute('aria-pressed',!sinCer);
+cerBtn.addEventListener('click',()=>{sinCer=!sinCer;cerBtn.setAttribute('aria-pressed',!sinCer);if(layoutId!=='F2'){layoutId='F2';sel.value='F2'}setHash();rebuild()});
+const ovBtn=document.getElementById('ovBtn');ovBtn.setAttribute('aria-pressed',horno);
+ovBtn.addEventListener('click',()=>{horno=!horno;ovBtn.setAttribute('aria-pressed',horno);if(layoutId==='A0'){layoutId='F1';sel.value='F1'}setHash();rebuild()});
 sel.addEventListener('change',()=>{layoutId=sel.value;setHash();rebuild()});
 document.getElementById('cmpBtn').addEventListener('click',()=>{cmp=!cmp;if(cmp&&layoutId==='A0'){layoutId='F1';sel.value='F1'}setHash();rebuild()});
 const sty=document.getElementById('sty');

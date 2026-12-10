@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Cómo está ahora · Plan de la cocina</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+:root{
+  --bg:#f7f4ef; --surface:#ffffff; --fg:#2a241f; --muted:#6f655b; --line:#e2dbd1;
+  --clay:#b4562f; --olive:#6e7144; --sand:#d6c4a3; --walnut:#4e2a12; --linen:#e7dccb;
+  --ok:#2f7d4f; --warn:#a06a0c; --bad:#b23b2a;
+  --pfloor:#f1ece4; --pfloor2:#ece3d6; --pwall:#3b342d; --pline:#6b5d4f; --ptext:#2a241f; --pmuted:#7a7066; --pupper:#b4562f; --pbase:#dcc6a5; --ptall:#c2a57f;
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --body:"Source Sans 3",ui-sans-serif,system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1c1915; --surface:#25211c; --fg:#efe9e1; --muted:#a99f93; --line:#3a342d;
+  --clay:#d9764d; --olive:#a5a974; --sand:#cbb48d; --walnut:#c08a5c; --linen:#4a4136;
+  --ok:#5fbf86; --warn:#e0ad45; --bad:#ec7a68;
+  --pfloor:#2e2923; --pfloor2:#36302a; --pwall:#d8cfc3; --pline:#a1907c; --ptext:#efe9e1; --pmuted:#a99f93; --pupper:#e08a62; --pbase:#6b5640; --ptall:#7d6348; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1c1915; --surface:#25211c; --fg:#efe9e1; --muted:#a99f93; --line:#3a342d;
+  --clay:#d9764d; --olive:#a5a974; --sand:#cbb48d; --walnut:#c08a5c; --linen:#4a4136;
+  --ok:#5fbf86; --warn:#e0ad45; --bad:#ec7a68;
+  --pfloor:#2e2923; --pfloor2:#36302a; --pwall:#d8cfc3; --pline:#a1907c; --ptext:#efe9e1; --pmuted:#a99f93; --pupper:#e08a62; --pbase:#6b5640; --ptall:#7d6348; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 80px}
+.wrap{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:190px minmax(0,1fr);gap:44px}
+.toc{position:sticky;top:24px;align-self:start;display:grid;gap:5px;font-size:.88rem;max-height:calc(100vh - 48px);overflow:auto}
+.toc b{font:600 .7rem var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+.toc a{color:var(--muted);text-decoration:none}.toc a:hover{color:var(--clay)}
+@media (max-width:880px){.wrap{grid-template-columns:1fr}.toc{display:none}h1{font-size:2rem!important}body{font-size:16px}}
+main{display:grid;gap:60px;min-width:0}
+h1,h2,h3{font-family:var(--display);font-weight:700;text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:2.6rem;letter-spacing:-.01em}
+h2{font-size:1.7rem}
+h3{font-size:1.15rem;font-weight:500}
+p{margin:0;max-width:68ch}
+a{color:var(--clay)}
+.eyebrow{font:600 .75rem/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:1.15rem;color:var(--muted);margin-top:12px;max-width:64ch}
+section{display:grid;gap:18px;scroll-margin-top:24px}
+ul,ol{margin:0;padding-left:1.25em;display:grid;gap:8px;max-width:72ch}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.sw{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.sw i{display:block;height:64px}
+.sw div{padding:8px 10px;font-size:.85rem;display:grid;gap:2px}
+.sw b{font-weight:600}.sw span{color:var(--muted)}
+.callout{border-left:4px solid var(--clay);background:var(--surface);padding:14px 18px;border-radius:0 8px 8px 0;display:grid;gap:6px}
+.callout.warn{border-color:var(--warn)}.callout.ok{border-color:var(--ok)}
+.alz{margin:10px 0 18px;min-width:0;max-width:100%}.alz .tablewrap{max-width:100%}.alz figcaption{font-weight:700;margin:0 0 6px}#alzados h3{margin-top:18px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:.92rem}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 .72rem var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);background:var(--bg)}
+tr.sub td{background:var(--bg);font-weight:600}
+tr.tot td{font-weight:700;border-top:2px solid var(--fg)}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;font-size:.85rem}
+.tag{display:inline-block;font:600 .7rem var(--body);padding:1px 7px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.v{color:var(--ok)} .p{color:var(--warn)} .n{color:var(--muted)}
+.note{color:var(--muted);font-size:.92rem}
+.cta{display:inline-block;background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:600}
+.cta.alt{background:none;color:var(--fg);border:1px solid var(--line)}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.photos figure{margin:0;display:grid;gap:4px}
+.photos img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;border:1px solid var(--line);display:block}
+.photos figcaption{font-size:.8rem;color:var(--muted)}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:600 .85rem var(--body);padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.opt{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:10px;align-content:start}
+.opt.rec{border:2px solid var(--clay)}
+.opt .k{font:600 .72rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.opt.rec .k{color:var(--clay)}
+.opt ul{font-size:.92rem;gap:5px}
+.opt .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.82rem;color:var(--muted)}
+.opt .meta b{color:var(--fg);font-weight:600}
+.opt .price{font:500 1.25rem var(--display)}
+.opt .price small{font:400 .8rem var(--body);color:var(--muted)}
+.plan{width:100%;height:auto;display:block;background:var(--bg);border-radius:8px;max-height:430px}
+.opt p{font-size:.95rem}
+.comp{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.comp .opt{padding:14px;gap:6px}
+.comp h3{font-size:1.02rem}
+.comp .opt p,.comp .opt li{font-size:.88rem}
+.zones{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.zones>div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:8px;align-content:start}
+.zones .k{font:600 .72rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.zones ul{font-size:.92rem;gap:6px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);align-items:center}
+.legend i{display:inline-block;width:18px;height:10px;margin-right:5px;vertical-align:middle;border-radius:2px}
+.recs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.recs>div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:10px;align-content:start}
+.phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.phase{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:4px;align-content:start}
+.phase .amt{font:500 1.35rem var(--display)}
+.phase .amt small{font:400 .8rem var(--body);color:var(--muted)}
+.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.controls label{display:grid;gap:4px;font-size:.82rem;color:var(--muted)}
+select,input[type=number]{font:16px var(--body);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg)}
+.big{font:500 2rem var(--display)}
+@media (max-width:640px){
+  .tablewrap{overflow:visible;border:0;background:none;border-radius:0}
+  table{min-width:0;font-size:.93rem}
+  thead{display:none}
+  tbody{display:grid;gap:8px}
+  tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+  td{border:0;padding:0;min-width:0}
+  tr.sub{display:block;background:none;border:0;padding:14px 0 2px}
+  tr.sub td{background:none;font:700 1.1rem var(--display)}
+  td.num{text-align:left}
+  td[data-l]::before{content:attr(data-l);display:block;font:600 .68rem var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+}
+#gate{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:24px 16px}
+#gate form{display:grid;gap:12px;width:min(340px,100%);text-align:center}
+#gate input{font:16px var(--body);padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg)}
+#gate button{font:600 1rem var(--body);padding:12px;border:0;border-radius:8px;background:var(--fg);color:var(--bg);cursor:pointer}
+#gate .err{color:#b23b2a;font-size:.9rem;min-height:1.2em}
+html.locked body>*:not(#gate){visibility:hidden}
+html:not(.locked) #gate{display:none}
+[hidden]{display:none!important}
+body{padding-top:0!important}
+.topnav{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line);margin:0 -16px 32px;padding:10px 16px;display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap}
+.topnav .brand{font:700 1.05rem var(--display);color:var(--fg);text-decoration:none;margin-right:auto}
+.topnav nav{display:flex;gap:4px;flex-wrap:wrap}
+.topnav nav a{display:inline-flex;align-items:center;min-height:40px;padding:6px 16px;border-radius:999px;text-decoration:none;color:var(--fg);font-weight:600}
+.topnav nav a:hover{background:var(--line)}
+.topnav nav a[aria-current="page"]{background:var(--fg);color:var(--bg)}
+.toc{top:80px!important}
+section{scroll-margin-top:80px!important}
+.wrap.one{grid-template-columns:minmax(0,1fr);max-width:1000px}
+.frame3d{border:1px solid var(--line);border-radius:12px;overflow:hidden;height:min(92vh,900px)}
+.frame3d iframe{width:100%;height:100%;border:0;display:block}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);max-width:min(560px,92vw);background:var(--fg);color:var(--bg);padding:12px 16px;border-radius:10px;font-size:.9rem;overflow-wrap:anywhere;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#f1card,#f2card{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+details summary{cursor:pointer;color:var(--muted);font-size:.9rem}
+
+.views{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:0}
+.views a{display:block;text-decoration:none;color:var(--fg);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.views a:hover{border-color:var(--fg)}
+.views img{display:block;width:100%;aspect-ratio:53/46;object-fit:cover;background:#e9e6e0}
+.views span{display:block;padding:10px 12px 12px}
+.views b{display:block;font-size:1.05rem}
+.views small{color:var(--muted,#6b5d4f)}
+.subtitle{font-size:1.35rem;margin:6px 0 0;color:var(--muted,#6b5d4f)}
+details.more{margin-top:14px}
+details.more>summary{cursor:pointer;font-weight:700;padding:8px 0}
+</style>
+
+<style id="m-nav">
+@media (max-width:640px){
+  .topnav{padding:6px 12px;margin-left:-16px;margin-right:-16px}
+  .topnav .brand{display:none}
+  .topnav nav{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+  .topnav nav a{justify-content:center;min-height:34px;padding:4px 6px;font-size:.92rem}
+  .topnav nav a:last-child{grid-column:span 2}
+  .mhint{display:block!important}
+}
+.mhint{display:none}
+</style>
+<style id="m-cards">
+@media (max-width:640px){
+  main tr{display:block}
+  main td{display:block;margin-top:8px}
+  main td:first-child{margin-top:0;font-weight:700;font-size:1rem}
+  main td:first-child::before{display:none}
+}
+</style>
+<style id="m-photos">
+@media (max-width:640px){
+  .photos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 -16px;padding:0 16px 6px;scrollbar-width:none}
+  .photos::-webkit-scrollbar{display:none}
+  .photos figure{flex:0 0 78%;scroll-snap-align:center}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add("locked");try{if(localStorage.getItem("menjador-ok")==="1")document.documentElement.classList.remove("locked")}catch(e){}</script>
+<div id="gate"><form id="gateForm" autocomplete="off"><strong style="font-size:1.2rem">Cocina</strong><label for="gatePw">Contraseña</label><input id="gatePw" type="password" autocomplete="current-password"><button type="submit">Entrar</button><div class="err" id="gateErr" aria-live="polite"></div></form></div>
+<script>(function(){const H="23ece9fa068a08c46426fb8370b33a6409d7c335f0676ffbd939edb82d1561d9";const f=document.getElementById("gateForm");
+async function h(t){const d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,"0")).join("")}
+f.addEventListener("submit",async e=>{e.preventDefault();const v=document.getElementById("gatePw").value.trim();let ok=false;try{ok=(window.crypto&&crypto.subtle)?(await h(v))===H:btoa(v)==="SGFiaWJp"}catch(_){try{ok=btoa(v)==="SGFiaWJp"}catch(__){ok=false}}
+if(ok){try{localStorage.setItem("menjador-ok","1")}catch(_){}document.documentElement.classList.remove("locked");window.dispatchEvent(new Event("resize"))}else{document.getElementById("gateErr").textContent="Contraseña incorrecta."}})})();</script>
+
+<header class="topnav"><a class="brand" href="index.html">Plan de la cocina</a><nav aria-label="Secciones"><a href="index.html">Inicio</a><a href="ahora.html" aria-current="page">Ahora</a><a href="fase1.html">Fase 1</a><a href="fase2.html">Fase 2</a><a href="obra.html">Obra</a><a href="cuina3d.html">3D</a><a href="presupuesto.html">Presupuesto</a></nav></header>
+
+<div class="wrap">
+<nav class="toc" aria-label="Índice">
+  <a href="#ahora">Fotos</a>
+  <a href="#problemas">Problemas y solución</a>
+  <a href="#queda">Qué se queda</a>
+  <a href="#inventario">Inventario completo</a>
+</nav>
+<main>
+<section id="ahora">
+  <h2>Cómo está ahora</h2>
+  <div class="photos">
+    <figure><img src="img/entrada.jpg" alt="Vista de la cocina desde el arco del comedor" loading="lazy"><figcaption>Desde el arco del comedor: mesón a la izquierda, nevera al fondo.</figcaption></figure>
+    <figure><img src="img/encimera.jpg" alt="Mesón de obra de granito pulido con repisas abiertas" loading="lazy"><figcaption>Mesón de obra en granito pulido, 51 cm de fondo, con repisas abiertas.</figcaption></figure>
+    <figure><img src="img/estufa.jpg" alt="Estufa de sobremesa sobre un zócalo" loading="lazy"><figcaption>La estufa de sobremesa va sobre un zócalo más bajo y la manguera queda a la vista.</figcaption></figure>
+    <figure><img src="img/nevera.jpg" alt="Nevera con el patio de ladrillo al lado" loading="lazy"><figcaption>La nevera, bajo la ventana; a la izquierda, el arco del patio.</figcaption></figure>
+    <figure><img src="img/rentador.jpg" alt="Patio con lavadora y paredes de ladrillo a la vista" loading="lazy"><figcaption>El patio: ladrillo a la vista, lavadora, sifón en el piso y luz cenital.</figcaption></figure>
+  </div>
+  <div class="ctas" id="antes" style="margin-top:0"><a class="cta" href="cuina3d.html#comparar-F1">Comparar con la fase 1</a><a class="cta alt" href="cuina3d.html#comparar-F2">Comparar con la fase 2</a><a class="cta alt" href="cuina3d.html#A0">Ver solo cómo está ahora</a></div>
+  <h3 id="problemas" style="margin-top:8px">Problemas y cómo se resuelven</h3>
+  <p class="note">Por orden de importancia.</p>
+  <div class="tablewrap"><table><thead><tr><th>Problema</th><th>Ahora</th><th>Fase 1</th><th>Fase 2</th></tr></thead><tbody>
+    <tr><td data-l="Problema"><b>Gas</b></td><td data-l="Ahora">Manguera amarilla a la vista y cerca de la llama; estufa sin fijar; encendedores al lado del fuego.</td><td data-l="Fase 1">Estufa empotrada al ras del mesón; punto de gas adaptado, con prueba de hermeticidad y revisión certificada.</td><td data-l="Fase 2">El calentador se traslada a la pared izquierda del patio, con nueva revisión.</td></tr>
+    <tr><td data-l="Problema"><b>Electricidad y agua</b></td><td data-l="Ahora">El cable de la lavadora cuelga sobre la tapa, donde se deja agua y fruta; la toma está en el ladrillo.</td><td data-l="Fase 1">Puntos nuevos para la campana, el LED y el microondas. El electricista revisa la protección diferencial del patio.</td><td data-l="Fase 2">La lavadora sube a la terraza con toma con protección diferencial; las tomas del patio se anulan.</td></tr>
+    <tr><td data-l="Problema"><b>Humo y grasa</b></td><td data-l="Ahora">Sin campana; la única ventana está sobre la nevera; vinilo amarillento.</td><td data-l="Fase 1">Campana de 60 cm con filtro de carbón y salpicadero de cerámica.</td><td data-l="Fase 2">Igual.</td></tr>
+    <tr><td data-l="Problema"><b>Humedad</b></td><td data-l="Ahora">Salitre en el ladrillo del patio.</td><td data-l="Fase 1">Ladrillo limpio y sellado con hidrófugo.</td><td data-l="Fase 2">Igual.</td></tr>
+    <tr><td data-l="Problema"><b>Almacenaje</b></td><td data-l="Ahora">Ni un cajón ni un mueble cerrado: todo a la vista o en el piso.</td><td data-l="Fase 1">Cajones y puertas cerradas, especiero extraíble y alacenas arriba.</td><td data-l="Fase 2">Además, rincón con bandejas de media luna y un extraíble estrecho bajo el ladrillo.</td></tr>
+    <tr><td data-l="Problema"><b>Paso</b></td><td data-l="Ahora">La caneca, el botellón y el carrito en el piso estrechan el paso.</td><td data-l="Fase 1">Paso libre de 103 cm: la basura va bajo el lavaplatos y el botellón en el mueble del microondas.</td><td data-l="Fase 2">Igual.</td></tr>
+    <tr><td data-l="Problema"><b>Superficie de trabajo</b></td><td data-l="Ahora">Menos de 40 cm libres para picar; el escurridor ocupa medio mesón.</td><td data-l="Fase 1">Mesón de 224 cm y 60 cm de fondo; 60 cm libres entre lavaplatos y estufa; escurridor dentro de la alacena.</td><td data-l="Fase 2">≈4,5 m de mesón en U hasta el ladrillo.</td></tr>
+    <tr><td data-l="Problema"><b>Luz</b></td><td data-l="Ahora">Un bombillo desnudo; el mesón queda en sombra.</td><td data-l="Fase 1">Plafón LED redondo cálido y perfil LED bajo las alacenas.</td><td data-l="Fase 2">Además, la luz del patio entra en la cocina.</td></tr>
+    <tr><td data-l="Problema"><b>Patio</b></td><td data-l="Ahora">Lavadora con fruta y regadera encima, cestos, productos de aseo y trapero en el piso.</td><td data-l="Fase 1">Mueble cerrado de limpieza; escoba y trapero colgados; los cestos pasan a otra habitación.</td><td data-l="Fase 2">El patio pasa a ser parte de la cocina.</td></tr>
+    <tr><td data-l="Problema"><b>Acabados</b></td><td data-l="Ahora">Canto del mesón roto, pintura saltada abajo y pirlán roto.</td><td data-l="Fase 1">Mesón nuevo, resanes y pintura. Pirlán <span class="tag n">por confirmar</span>.</td><td data-l="Fase 2">Resanes donde estaba el muro.</td></tr>
+  </tbody></table></div>
+  <h3 id="queda" style="margin-top:8px">Qué se queda y qué se cambia</h3>
+  <div class="tablewrap"><table><thead><tr><th>Elemento</th><th>Estado</th><th>Decisión</th></tr></thead><tbody>
+    <tr><td data-l="Elemento">Nevera Mabe</td><td data-l="Estado">Bien</td><td data-l="Decisión"><b>Se queda</b> en su sitio.</td></tr>
+    <tr><td data-l="Elemento">Lavadora Whirlpool</td><td data-l="Estado">Bien</td><td data-l="Decisión"><b>Se queda</b>: en el patio (fase 1) y en la terraza (fase 2).</td></tr>
+    <tr><td data-l="Elemento">Lavaplatos de acero</td><td data-l="Estado">Correcto</td><td data-l="Decisión"><b>Se queda</b> en su sitio y se empotra en el mesón nuevo. Si se daña al sacarlo, uno nuevo cuesta ≈133.000 COP.</td></tr>
+    <tr><td data-l="Elemento">Grifería</td><td data-l="Estado">Sencilla, gastada</td><td data-l="Decisión"><b>Se intenta reaprovechar.</b> Solo se compra una nueva si se daña o gotea.</td></tr>
+    <tr><td data-l="Elemento">Microondas Haceb 20 l</td><td data-l="Estado">Bien</td><td data-l="Decisión"><b>Se queda</b>, sobre el mueble del microondas.</td></tr>
+    <tr><td data-l="Elemento">Calentador de gas</td><td data-l="Estado">Funciona <span class="tag n">por confirmar</span></td><td data-l="Decisión">Fase 1: se queda. Fase 2: pasa a la pared izquierda del patio.</td></tr>
+    <tr><td data-l="Elemento">Estufa Superior</td><td data-l="Estado">Funciona; no empotrable</td><td data-l="Decisión">Se cambia por una empotrable. Se puede vender o subir a la terraza.</td></tr>
+    <tr><td data-l="Elemento">Mesón de obra de granito</td><td data-l="Estado">Canto roto, 51 cm de fondo</td><td data-l="Decisión">Se quita en la fase 1.</td></tr>
+    <tr><td data-l="Elemento">Repisas de madera y vinilo</td><td data-l="Estado">Gastados</td><td data-l="Decisión">Se quitan.</td></tr>
+    <tr><td data-l="Elemento">Mueble de madera, carrito y caneca</td><td data-l="Estado">Improvisados</td><td data-l="Decisión">Fuera: todo entra en los muebles nuevos.</td></tr>
+    <tr><td data-l="Elemento">Botellón de 20 l</td><td data-l="Estado">Necesario</td><td data-l="Decisión">Va en el mueble del microondas.</td></tr>
+    <tr><td data-l="Elemento">Ladrillo del patio</td><td data-l="Estado">Bonito, con salitre</td><td data-l="Decisión"><b>Se queda</b>, limpio y sellado.</td></tr>
+    <tr><td data-l="Elemento">Piso de baldosa 20 × 20</td><td data-l="Estado">Entero, boquilla sucia</td><td data-l="Decisión"><b>Se queda</b>; solo se limpia. En la fase 2 se completa el trozo del muro (13 × 60 cm).</td></tr>
+    <tr><td data-l="Elemento">Techo de graniplast</td><td data-l="Estado">Bien</td><td data-l="Decisión"><b>Se queda</b> tal cual.</td></tr>
+  </tbody></table></div>
+  <details class="more" id="inventario"><summary>Ver el inventario completo, zona por zona</summary>
+  <p>Repasé las nueve fotos zona por zona. Separo lo que se ve claro de lo que solo <b>parece</b> (marcado con <span class="tag n">por confirmar</span>).</p>
+  <div class="zones">
+    <div><div class="k">1 · Pared izquierda</div><h3>Mesón de obra y lavaplatos</h3><ul>
+      <li><b>Mesón:</b> granito pulido de grano medio (beige, negro y blanco) con el canto redondeado. Tiene 51 cm de fondo y está a unos 88 cm de altura.</li>
+      <li><b>Canto roto</b> junto a la estufa: faltan trozos de granito y se ve el mortero.</li>
+      <li><b>Estructura:</b> laterales de aglomerado color caoba hacen de pilares. Al final, el mesón se apoya en una escuadra metálica fijada a la pared.</li>
+      <li><b>Debajo:</b> tres huecos sin puertas, con repisas de madera forradas en papel aluminio. Platos, pocillos, ollas, sartenes, el rallador y los bowls, todo a la vista y con polvo.</li>
+      <li><b>Lavaplatos:</b> de acero inoxidable, de una poceta, empotrado en el granito, cerca del final del mesón. Grifería monocontrol cromada de cuello alto.</li>
+      <li><b>Encima:</b> el escurridor ocupa la mitad del mesón útil. También están el portacubiertos, la cafetera, la jarra y los trapos. No queda sitio para picar.</li>
+    </ul></div>
+
+    <div><div class="k">2 · Entrada, a la izquierda</div><h3>Estufa</h3><ul>
+      <li><b>Estufa de sobremesa</b> Superior de 4 puestos, gris, con las perillas al frente. No es empotrable.</li>
+      <li><b>Base improvisada:</b> la estufa sobresale del mesón y se apoya sobre un tablero blanco cubierto con papel de cocina. Queda en un escalón respecto al granito.</li>
+      <li><b>Manguera de gas amarilla a la vista:</b> baja en bucle por debajo de la estufa hasta la pared.</li>
+      <li><b>Debajo hay un hueco abierto</b> sobre un zócalo con una baldosa blanca. Ahí se guardan una sartén doble, una tabla de picar y el aceite.</li>
+      <li><b>A ras de piso</b> pasa un tubo blanco por la pared <span class="tag n">por confirmar: agua o desagüe</span>. Alrededor, el pañete está saltado y se ve el mortero.</li>
+      <li><b>Encendedores</b> junto a los quemadores: parece que el encendido automático no funciona <span class="tag n">por confirmar</span>.</li>
+      <li><b>Sin campana</b> ni extractor. La cocina no tiene ventana propia cerca del fuego.</li>
+    </ul></div>
+
+    <div><div class="k">3 · Paredes del mesón</div><h3>Salpicadero y paredes</h3><ul>
+      <li><b>Salpicadero:</b> una franja de vinilo adhesivo imitación mármol, de unos 45–50 cm de alto, que hace L por las dos paredes. Está amarillento y manchado de grasa junto al fuego, y se ven las uniones entre láminas.</li>
+      <li><b>Por encima del vinilo:</b> pared blanca lisa, sin ningún mueble alto. Casi 1 m de altura sin usar en toda la pared.</li>
+      <li><b>Pintura:</b> blanca, con manchas y huecos de puntillas. En la pared del arco del comedor hay ganchos con el delantal y los trapos, y dos destapadores colgados.</li>
+    </ul></div>
+
+    <div><div class="k">4 · Pared derecha</div><h3>Nevera, microondas y cuadro</h3><ul>
+      <li><b>Nevera Mabe</b> de dos puertas (congelador arriba), grafito mate, con dispensador de agua y manija negra curva. Está bien y <b>se queda</b>. Encima se acumulan bolsas y cajas.</li>
+      <li><b>Ventana</b> corrediza de aluminio sobre la nevera, con vidrio claro. Da a una pared exterior amarilla y es la única ventilación directa de la cocina. Está rodeada de <b>bloque gris sin pañetar</b>.</li>
+      <li><b>Cuadro eléctrico</b> con tapa de acero y 6 breakers (dos grupos de 3), en la pared derecha junto a la nevera, a unos 130–170 cm de altura. Siempre tiene que quedar accesible.</li>
+      <li><b>Mueble de madera</b> bajo, tipo caja, con repisas forradas en aluminio. Encima está el <b>microondas Haceb blanco de 20 l</b>, y sobre él las especias en un giratorio y varios frascos.</li>
+      <li><b>En el piso, frente a la nevera:</b> una caneca negra grande con la tapa amarrada con cuerda, un botellón de agua de 20 l con bomba eléctrica y un carrito negro de tres pisos con verduras y salsas. Todo eso ocupa el paso.</li>
+      <li><b>Tijeras</b> colgadas de un gancho en la pared.</li>
+    </ul></div>
+
+    <div><div class="k">5 · Toda la cocina</div><h3>Techo, piso y luz</h3><ul>
+      <li><b>Techo:</b> graniplast gris claro. <b>Se queda como está.</b></li>
+      <li><b>Luz:</b> un solo bombillo ahorrador en espiral, desnudo, en un plafón. Hace sombra sobre el mesón cuando trabajas de espaldas.</li>
+      <li><b>Piso:</b> baldosa blanca jaspeada de unos 20 × 20 con la boquilla oscurecida. Está entera, pero parece de baño.</li>
+      <li><b>Umbral del comedor:</b> la pirlán está rota y se ve el mortero. En el comedor hay baldosa grande oscura.</li>
+      <li><b>Guardaescoba:</b> no hay. Abajo la pintura está saltada, sobre todo bajo la estufa.</li>
+    </ul></div>
+
+    <div><div class="k">6 · Arcos</div><h3>Los dos pasos</h3><ul>
+      <li><b>Comedor → cocina:</b> arco de medio punto de 75 cm, sin puerta, junto a la pared de la nevera.</li>
+      <li><b>Cocina → patio:</b> arco de 78 cm, sin puerta, entre el muro de 60 cm (donde termina el mesón) y la nevera.</li>
+      <li>La pared del arco del patio tiene 13 cm. Por la cocina está pañetada y, por el patio, parece de <b>ladrillo a la vista</b>: el calentador está colgado sobre ladrillo.</li>
+    </ul></div>
+
+    <div><div class="k">7 · Patio · 139 × 90</div><h3>Zona de ropas</h3><ul>
+      <li><b>Paredes de ladrillo macizo a la vista</b>, rojo anaranjado con junta ancha. Tiene <b>manchas blancas de salitre</b> y restos de mortero: señal de humedad que hay que limpiar y sellar.</li>
+      <li><b>Luz cenital:</b> el patio está cubierto con una <b>teja de plástico traslúcida</b>, inclinada. En principio no entra agua.</li>
+      <li><b>Calentador de gas</b> blanco, colgado en la pared del arco, con conexiones de bronce y un tubo blanco debajo.</li>
+      <li><b>Lavadora Whirlpool</b> blanca de carga superior, de perillas. Está a la izquierda, con el panel contra la pared del fondo. Encima se dejan limones, naranjas y una regadera. <b>Se queda.</b></li>
+      <li><b>Toma doble</b> en la pared de ladrillo, con el cable de la lavadora colgando sobre la tapa, donde se deja el agua.</li>
+      <li><b>Citófono</b> blanco en la pared del fondo.</li>
+      <li><b>Sifón de piso</b> con rejilla, entre la lavadora y los cestos.</li>
+      <li><b>En el piso:</b> dos cestos de ropa (rojo y verde), una caja y un balde con productos de aseo, el trapero y la escoba.</li>
+      <li><b>Pared derecha:</b> un hueco en el ladrillo con una planta, paraguas colgados y un portallaves de madera. Arriba, una cuerda con toallas y ganchos.</li>
+      <li><b>Piso:</b> la misma baldosa blanca de la cocina.</li>
+    </ul></div>
+  </div>
+  </details>
+</section>
+
+</main>
+</div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+const C=window.CUINA;
+const fmt=n=>Math.round(n).toLocaleString('es-CO');
+const M=n=>(n/1e6).toLocaleString('es-CO',{maximumFractionDigits:1,minimumFractionDigits:1});
+const ST={v:['v','verificado'],p:['p','parcial'],e:['n','estimado']};
+const tag=s=>`<span class="tag ${ST[s][0]}">${ST[s][1]}</span>`;
+const rate=()=>{let r=3800;try{r=+localStorage.getItem('cuina-rate-3800')||3800}catch(e){}return Math.max(1000,r)};
+const eur=(lo,hi)=>`≈ ${fmt(lo/rate())}–${fmt(hi/rate())} €`;
+const L=id=>C.LAYOUTS.find(l=>l.id===id);
+
+function metrics(l){
+  let counter=0,vol=0;
+  for(const e of l.els){
+    const along=(e.x<5||e.x+e.w>195)?e.d:(e.y+e.d>320||e.y<5)?e.w:Math.max(e.w,e.d);
+    if(e.t==='base'&&e.y<330&&!(e.x>70&&e.y>260&&l.divider==='wall'))counter+=along;
+    if(e.t==='base')vol+=e.w*e.d*78*.7;
+    if(e.t==='tall')vol+=e.w*e.d*205*.75;
+    if(e.t==='wallc')vol+=e.w*e.d*72*.8;
+  }
+  return {counter:counter/100,vol:vol/1000};
+}
+
+function card(id,box){
+  const l=L(id),c=C.costOf(l),m=metrics(l),a=L('A0');
+  document.getElementById(box).innerHTML=`<article class="opt rec"><div class="k">${l.kicker}</div><h3>${l.name}</h3>${C.plan(l)}
+    <div class="meta"><span>Mesón de cocina <b>${m.counter.toLocaleString('es-CO',{maximumFractionDigits:1})} m</b></span><span>Muebles <b>${fmt(m.vol)} l</b></span></div>
+    <div class="price"><span data-p="${id}"></span></div>
+    <a href="cuina3d.html#${id}">Ver la ${id==='F1'?'fase 1':'fase 2'} en 3D →</a></article>
+    <div><p>${l.desc}</p><h3 style="margin-top:14px">A favor</h3><ul>${l.pros.map(p=>`<li>${p}</li>`).join('')}</ul>
+    <h3 style="margin-top:14px">En contra</h3><ul>${l.cons.map(p=>`<li>${p}</li>`).join('')}</ul>
+    <details style="margin-top:14px"><summary>Cómo está ahora (plano)</summary>${C.plan(a)}</details></div>`;
+}
+if(document.getElementById('f1card'))card('F1','f1card');if(document.getElementById('f2card'))card('F2','f2card');
+
+if(document.getElementById('mats'))document.getElementById('mats').innerHTML=C.MATERIALS.map(m=>`<tr><td data-l="Qué"><b>${m.cat}</b></td><td data-l="Elegido">${m.url?`<a href="${m.url}" rel="noopener">${m.pick}</a>`:m.pick}</td><td data-l="Por qué">${m.why}</td><td data-l="Alternativa">${m.alt}</td></tr>`).join('');
+
+const a1=C.costOf(L('F1')),b1=C.costOf(L('F2'));
+for(const [id,c] of [['F1',a1],['F2',b1]])document.querySelectorAll(`[data-p="${id}"]`).forEach(e=>e.innerHTML=`${M(c.totLo)}–${M(c.totHi)} M COP <small>${eur(c.totLo,c.totHi)}${id==="F2"&&c.clo?` · si hacen falta viga y licencia: +${M(c.clo)}–${M(c.chi)} M`:''} · <a href="presupuesto.html">ver presupuesto</a></small>`);
+for(const [id,c] of [['F1',a1],['F2',b1]])document.querySelectorAll(`[data-pi="${id}"]`).forEach(e=>e.textContent=`${M(c.totLo)}–${M(c.totHi)} M COP · ${eur(c.totLo,c.totHi)}`);
+/* enlaces externos: si el visor no los abre, la dirección queda copiada */
+const toast=document.createElement('div');toast.id='toast';toast.setAttribute('role','status');document.body.appendChild(toast);let tt;
+const framed=window.top!==window;if(!framed)for(const x of document.querySelectorAll('a[href^="http"]'))x.target='_blank';
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="http"]');if(!a)return;if(!framed){a.target='_blank';return}
+  const show=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),6000)};
+  try{navigator.clipboard.writeText(a.href).then(()=>show('Enlace copiado. Si no se abrió, pégalo en el navegador: '+a.href),()=>show('Dirección: '+a.href))}catch(_){show('Dirección: '+a.href)}});
+})();
+</script>
+</body>
+</html>

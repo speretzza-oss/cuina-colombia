@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Obra · Plan de la cocina</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+:root{
+  --bg:#f7f4ef; --surface:#ffffff; --fg:#2a241f; --muted:#6f655b; --line:#e2dbd1;
+  --clay:#b4562f; --olive:#6e7144; --sand:#d6c4a3; --walnut:#4e2a12; --linen:#e7dccb;
+  --ok:#2f7d4f; --warn:#a06a0c; --bad:#b23b2a;
+  --pfloor:#f1ece4; --pfloor2:#ece3d6; --pwall:#3b342d; --pline:#6b5d4f; --ptext:#2a241f; --pmuted:#7a7066; --pupper:#b4562f; --pbase:#dcc6a5; --ptall:#c2a57f;
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --body:"Source Sans 3",ui-sans-serif,system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1c1915; --surface:#25211c; --fg:#efe9e1; --muted:#a99f93; --line:#3a342d;
+  --clay:#d9764d; --olive:#a5a974; --sand:#cbb48d; --walnut:#c08a5c; --linen:#4a4136;
+  --ok:#5fbf86; --warn:#e0ad45; --bad:#ec7a68;
+  --pfloor:#2e2923; --pfloor2:#36302a; --pwall:#d8cfc3; --pline:#a1907c; --ptext:#efe9e1; --pmuted:#a99f93; --pupper:#e08a62; --pbase:#6b5640; --ptall:#7d6348; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1c1915; --surface:#25211c; --fg:#efe9e1; --muted:#a99f93; --line:#3a342d;
+  --clay:#d9764d; --olive:#a5a974; --sand:#cbb48d; --walnut:#c08a5c; --linen:#4a4136;
+  --ok:#5fbf86; --warn:#e0ad45; --bad:#ec7a68;
+  --pfloor:#2e2923; --pfloor2:#36302a; --pwall:#d8cfc3; --pline:#a1907c; --ptext:#efe9e1; --pmuted:#a99f93; --pupper:#e08a62; --pbase:#6b5640; --ptall:#7d6348; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 80px}
+.wrap{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:190px minmax(0,1fr);gap:44px}
+.toc{position:sticky;top:24px;align-self:start;display:grid;gap:5px;font-size:.88rem;max-height:calc(100vh - 48px);overflow:auto}
+.toc b{font:600 .7rem var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+.toc a{color:var(--muted);text-decoration:none}.toc a:hover{color:var(--clay)}
+@media (max-width:880px){.wrap{grid-template-columns:1fr}.toc{display:none}h1{font-size:2rem!important}body{font-size:16px}}
+main{display:grid;gap:60px;min-width:0}
+h1,h2,h3{font-family:var(--display);font-weight:700;text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:2.6rem;letter-spacing:-.01em}
+h2{font-size:1.7rem}
+h3{font-size:1.15rem;font-weight:500}
+p{margin:0;max-width:68ch}
+a{color:var(--clay)}
+.eyebrow{font:600 .75rem/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:1.15rem;color:var(--muted);margin-top:12px;max-width:64ch}
+section{display:grid;gap:18px;scroll-margin-top:24px}
+ul,ol{margin:0;padding-left:1.25em;display:grid;gap:8px;max-width:72ch}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.sw{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.sw i{display:block;height:64px}
+.sw div{padding:8px 10px;font-size:.85rem;display:grid;gap:2px}
+.sw b{font-weight:600}.sw span{color:var(--muted)}
+.callout{border-left:4px solid var(--clay);background:var(--surface);padding:14px 18px;border-radius:0 8px 8px 0;display:grid;gap:6px}
+.callout.warn{border-color:var(--warn)}.callout.ok{border-color:var(--ok)}
+.alz{margin:10px 0 18px;min-width:0;max-width:100%}.alz .tablewrap{max-width:100%}.alz figcaption{font-weight:700;margin:0 0 6px}#alzados h3{margin-top:18px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:.92rem}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 .72rem var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);background:var(--bg)}
+tr.sub td{background:var(--bg);font-weight:600}
+tr.tot td{font-weight:700;border-top:2px solid var(--fg)}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;font-size:.85rem}
+.tag{display:inline-block;font:600 .7rem var(--body);padding:1px 7px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.v{color:var(--ok)} .p{color:var(--warn)} .n{color:var(--muted)}
+.note{color:var(--muted);font-size:.92rem}
+.cta{display:inline-block;background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:600}
+.cta.alt{background:none;color:var(--fg);border:1px solid var(--line)}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.photos figure{margin:0;display:grid;gap:4px}
+.photos img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;border:1px solid var(--line);display:block}
+.photos figcaption{font-size:.8rem;color:var(--muted)}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:600 .85rem var(--body);padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.opt{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:10px;align-content:start}
+.opt.rec{border:2px solid var(--clay)}
+.opt .k{font:600 .72rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.opt.rec .k{color:var(--clay)}
+.opt ul{font-size:.92rem;gap:5px}
+.opt .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.82rem;color:var(--muted)}
+.opt .meta b{color:var(--fg);font-weight:600}
+.opt .price{font:500 1.25rem var(--display)}
+.opt .price small{font:400 .8rem var(--body);color:var(--muted)}
+.plan{width:100%;height:auto;display:block;background:var(--bg);border-radius:8px;max-height:430px}
+.opt p{font-size:.95rem}
+.comp{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.comp .opt{padding:14px;gap:6px}
+.comp h3{font-size:1.02rem}
+.comp .opt p,.comp .opt li{font-size:.88rem}
+.zones{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.zones>div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:8px;align-content:start}
+.zones .k{font:600 .72rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.zones ul{font-size:.92rem;gap:6px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);align-items:center}
+.legend i{display:inline-block;width:18px;height:10px;margin-right:5px;vertical-align:middle;border-radius:2px}
+.recs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.recs>div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:10px;align-content:start}
+.phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.phase{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:4px;align-content:start}
+.phase .amt{font:500 1.35rem var(--display)}
+.phase .amt small{font:400 .8rem var(--body);color:var(--muted)}
+.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.controls label{display:grid;gap:4px;font-size:.82rem;color:var(--muted)}
+select,input[type=number]{font:16px var(--body);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg)}
+.big{font:500 2rem var(--display)}
+@media (max-width:640px){
+  .tablewrap{overflow:visible;border:0;background:none;border-radius:0}
+  table{min-width:0;font-size:.93rem}
+  thead{display:none}
+  tbody{display:grid;gap:8px}
+  tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+  td{border:0;padding:0;min-width:0}
+  tr.sub{display:block;background:none;border:0;padding:14px 0 2px}
+  tr.sub td{background:none;font:700 1.1rem var(--display)}
+  td.num{text-align:left}
+  td[data-l]::before{content:attr(data-l);display:block;font:600 .68rem var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+}
+#gate{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:24px 16px}
+#gate form{display:grid;gap:12px;width:min(340px,100%);text-align:center}
+#gate input{font:16px var(--body);padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg)}
+#gate button{font:600 1rem var(--body);padding:12px;border:0;border-radius:8px;background:var(--fg);color:var(--bg);cursor:pointer}
+#gate .err{color:#b23b2a;font-size:.9rem;min-height:1.2em}
+html.locked body>*:not(#gate){visibility:hidden}
+html:not(.locked) #gate{display:none}
+[hidden]{display:none!important}
+body{padding-top:0!important}
+.topnav{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line);margin:0 -16px 32px;padding:10px 16px;display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap}
+.topnav .brand{font:700 1.05rem var(--display);color:var(--fg);text-decoration:none;margin-right:auto}
+.topnav nav{display:flex;gap:4px;flex-wrap:wrap}
+.topnav nav a{display:inline-flex;align-items:center;min-height:40px;padding:6px 16px;border-radius:999px;text-decoration:none;color:var(--fg);font-weight:600}
+.topnav nav a:hover{background:var(--line)}
+.topnav nav a[aria-current="page"]{background:var(--fg);color:var(--bg)}
+.toc{top:80px!important}
+section{scroll-margin-top:80px!important}
+.wrap.one{grid-template-columns:minmax(0,1fr);max-width:1000px}
+.frame3d{border:1px solid var(--line);border-radius:12px;overflow:hidden;height:min(92vh,900px)}
+.frame3d iframe{width:100%;height:100%;border:0;display:block}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);max-width:min(560px,92vw);background:var(--fg);color:var(--bg);padding:12px 16px;border-radius:10px;font-size:.9rem;overflow-wrap:anywhere;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#f1card,#f2card{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+details summary{cursor:pointer;color:var(--muted);font-size:.9rem}
+
+.views{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:0}
+.views a{display:block;text-decoration:none;color:var(--fg);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.views a:hover{border-color:var(--fg)}
+.views img{display:block;width:100%;aspect-ratio:53/46;object-fit:cover;background:#e9e6e0}
+.views span{display:block;padding:10px 12px 12px}
+.views b{display:block;font-size:1.05rem}
+.views small{color:var(--muted,#6b5d4f)}
+.subtitle{font-size:1.35rem;margin:6px 0 0;color:var(--muted,#6b5d4f)}
+details.more{margin-top:14px}
+details.more>summary{cursor:pointer;font-weight:700;padding:8px 0}
+</style>
+
+<style id="m-nav">
+@media (max-width:640px){
+  .topnav{padding:6px 12px;margin-left:-16px;margin-right:-16px}
+  .topnav .brand{display:none}
+  .topnav nav{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+  .topnav nav a{justify-content:center;min-height:34px;padding:4px 6px;font-size:.92rem}
+  .topnav nav a:last-child{grid-column:span 2}
+  .mhint{display:block!important}
+}
+.mhint{display:none}
+</style>
+<style id="m-cards">
+@media (max-width:640px){
+  main tr{display:block}
+  main td{display:block;margin-top:8px}
+  main td:first-child{margin-top:0;font-weight:700;font-size:1rem}
+  main td:first-child::before{display:none}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add("locked");try{if(localStorage.getItem("menjador-ok")==="1")document.documentElement.classList.remove("locked")}catch(e){}</script>
+<div id="gate"><form id="gateForm" autocomplete="off"><strong style="font-size:1.2rem">Cocina</strong><label for="gatePw">Contraseña</label><input id="gatePw" type="password" autocomplete="current-password"><button type="submit">Entrar</button><div class="err" id="gateErr" aria-live="polite"></div></form></div>
+<script>(function(){const H="23ece9fa068a08c46426fb8370b33a6409d7c335f0676ffbd939edb82d1561d9";const f=document.getElementById("gateForm");
+async function h(t){const d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,"0")).join("")}
+f.addEventListener("submit",async e=>{e.preventDefault();const v=document.getElementById("gatePw").value.trim();let ok=false;try{ok=(window.crypto&&crypto.subtle)?(await h(v))===H:btoa(v)==="SGFiaWJp"}catch(_){try{ok=btoa(v)==="SGFiaWJp"}catch(__){ok=false}}
+if(ok){try{localStorage.setItem("menjador-ok","1")}catch(_){}document.documentElement.classList.remove("locked");window.dispatchEvent(new Event("resize"))}else{document.getElementById("gateErr").textContent="Contraseña incorrecta."}})})();</script>
+
+<header class="topnav"><a class="brand" href="index.html">Plan de la cocina</a><nav aria-label="Secciones"><a href="index.html">Inicio</a><a href="ahora.html">Ahora</a><a href="fase1.html">Fase 1</a><a href="fase2.html">Fase 2</a><a href="obra.html" aria-current="page">Obra</a><a href="cuina3d.html">3D</a><a href="presupuesto.html">Presupuesto</a></nav></header>
+
+<div class="wrap">
+<nav class="toc" aria-label="Índice">
+  <a href="#confirmar">Hay que confirmar</a>
+  <a href="#materiales">Paleta</a>
+  <a href="#crecer">Ampliar sin que se note</a>
+  <a href="#gas">Gas y calentador</a>
+  <a href="#reglas">Medidas para el carpintero</a>
+</nav>
+<main>
+<header>
+  <h1 style="margin-top:10px">Obra</h1>
+  <p class="lede">Para el carpintero, la marmolería, el gasista y el electricista: qué hay que confirmar, la paleta, cómo preparar la ampliación y el gas.</p>
+</header>
+
+<section id="confirmar">
+  <h2>Hay que confirmar antes de comprar nada</h2>
+  <h3 style="margin-top:14px">Medidas</h3>
+  <ul>
+    <li><b>Dónde está el arco del comedor.</b> He supuesto que sus 75 cm tocan la pared de la nevera.</li>
+    <li><b>Nevera</b> (ancho, fondo con la puerta y alto). He supuesto 60 × 70 × 170.</li>
+    <li><b>Lavaplatos de acero:</b> medidas y si es de sobreponer o de empotrar, para saber si sale entero al quitar el granito.</li>
+    <li><b>Altura del techo.</b> He supuesto 240 cm.</li>
+  </ul>
+  <h3 style="margin-top:14px">Gasista</h3>
+  <ul>
+    <li><b>Gas natural o propano.</b></li>
+    <li><b>El calentador:</b> potencia, si tiene tubo de humos y por dónde sale.</li>
+  </ul>
+  <h3 style="margin-top:14px">Electricista</h3>
+  <ul>
+    <li><b>Enchufes sobre el mesón:</b> cuántos hay y si hace falta alguno nuevo para la licuadora o la cafetera.</li>
+    <li><b>Protección diferencial (GFCI) en el patio</b> para la toma de la lavadora. Si hace falta, se añade al presupuesto de la fase 1.</li>
+  </ul>
+  <h3 style="margin-top:14px">Plomero</h3>
+  <ul>
+    <li><b>Agua y desagüe del lavaplatos:</b> por dónde llegan.</li>
+    <li><b>Sifón del lavaplatos:</b> si deja sitio para el extraíble de dos canecas. Si no, se cambia por uno compacto pegado a la pared.</li>
+    <li><b>Agua en la terraza (fase 2):</b> si hay llave y desagüe cerca de donde irá la lavadora.</li>
+  </ul>
+  <h3 style="margin-top:14px">Maestro de obra</h3>
+  <ul>
+    <li><b>La pirlán rota del umbral del comedor:</b> si se puede arreglar o hay que poner una pieza nueva.</li>
+  </ul>
+  <h3 style="margin-top:14px">Ingeniero y administración</h3>
+  <ul>
+    <li><b>Si el muro de 13 cm es estructural</b> (ver <a href="fase2.html#pared">¿Se puede tirar la pared?</a>).</li>
+    <li><b>Si la casa está en propiedad horizontal.</b></li>
+  </ul>
+  <p class="note">Si alguna medida no coincide, díganmelo y rehago los planos: todo sale de los mismos datos.</p>
+</section>
+
+<section id="materiales">
+  <h2>Paleta</h2>
+  <div class="swatches">
+    <div class="sw"><i style="background:#efe9df"></i><div><b>Blanco hueso</b><span>Paredes y alacenas</span></div></div>
+    <div class="sw"><i style="background:#c9a57b"></i><div><b>Roble claro</b><span>Muebles bajos, repisas</span></div></div>
+    <div class="sw"><i style="background:#ebe6dc"></i><div><b>Cuarzo crema</b><span>Mesón</span></div></div>
+    <div class="sw"><i style="background:#f3efe7;box-shadow:inset 0 0 0 1px #e2dbd1"></i><div><b>Cerámica tipo metro</b><span>Salpicadero, boquilla beige</span></div></div>
+    <div class="sw"><i style="background:#b4562f"></i><div><b>Ladrillo</b><span>Patio (se queda)</span></div></div>
+    <div class="sw"><i style="background:#f2f0ec;box-shadow:inset 0 0 0 1px #e2dbd1"></i><div><b>Baldosa blanca</b><span>Piso (se queda)</span></div></div>
+    <div class="sw"><i style="background:#8f9c84"></i><div><b>Verde salvia</b><span>Plantas, un textil</span></div></div>
+    <div class="sw"><i style="background:#2a2622"></i><div><b>Negro mate</b><span>Manijas, grifería, nevera</span></div></div>
+  </div>
+  <p class="note">Regla 60/30/10: 60 % tonos claros, 30 % madera y ladrillo, 10 % negro y verde.</p>
+</section>
+
+<section id="crecer">
+  <h2>Cómo ampliar sin que se note</h2>
+  <p>La fase 2 puede llegar años después. Para que la cocina parezca hecha de una vez, hay que preparar seis cosas <b>ya en la fase 1</b>:</p>
+  <ol>
+    <li><b>Anotar las referencias exactas</b> y guardarlas con las facturas: marca y nombre del tablero de melamina (frentes y cajas), canto, modelo de manija, bisagras y correderas, color de la boquilla y referencia del cuarzo. La melamina es un material industrial: con la misma referencia sale igual años después. La madera natural o la laca no.</li>
+    <li><b>Comprar sobrantes ahora:</b> 2 manijas, un trozo de canto y un 10 % más de cerámica del salpicadero, del mismo lote. Guardarlos secos. Las manijas y la cerámica son lo que más cambia de catálogo.</li>
+    <li><b>Muebles en módulos estándar de 60 cm</b> sobre <b>patas regulables y zócalo de clip</b>. El piso no cambia, así que los muebles nuevos de la fase 2 quedan exactamente a la misma altura; si el piso del patio tiene algo de pendiente hacia el sifón, las patas lo corrigen.</li>
+    <li><b>El final del mesón, preparado para una junta.</b> En la fase 1 el mesón termina a 224 cm con un canto recto (no redondeado). En la fase 2 la marmolería pega la pieza nueva justo ahí, en la línea donde estaba la pared, con resina del mismo color y pule las dos piezas a la vez. Una junta recta en un sitio lógico no llama la atención. El cuarzo es más uniforme entre lotes que el granito: por eso es el elegido.</li>
+    <li><b>La tapa de 14 cm al final de la línea izquierda, atornillada, no pegada.</b> En la fase 2 se quita y el mueble nuevo se une en su lugar.</li>
+    <li><b>El mueble de limpieza del patio, igual que los de la cocina</b> (60 × 60, misma altura, frentes, manijas, patas y zócalo, con los dos laterales acabados). Su mesón provisional va atornillado por debajo: en la fase 2 se cambia por el de cuarzo y el mueble pasa a formar parte de la U.</li>
+  </ol>
+</section>
+
+<section id="gas">
+  <h2>Gas y calentador</h2>
+  <ul>
+    <li><b>El calentador del patio</b> es un gasodoméstico que necesita aire. En la fase 1 no se toca. En la fase 2 se traslada y, con el patio unido a la cocina, <b>un organismo de inspección acreditado tiene que revisar de nuevo la ventilación y medir CO</b>. Lo regula la <a href="https://normas.cra.gov.co/gestor/docs/resolucion_minminas_90902_2013.htm" rel="noopener">Resolución 90902 de 2013</a>, con las normas NTC 3631 y NTC 2505.</li>
+    <li><b>No encerrarlo en un mueble</b>: un aparato de circuito abierto dentro de un mueble es un defecto crítico. Por eso no hay alacenas a su alrededor.</li>
+    <li><b>Estufa nueva:</b> confirmar si tienen gas natural o propano antes de comprarla, porque no son intercambiables. La instala un gasista certificado, con prueba de hermeticidad.</li>
+    <li><b>Campana:</b> la norma no la exige, pero la cocina no tiene ventana propia: es imprescindible para olores y grasa. Como la pared izquierda de la cocina no da al exterior (solo dan afuera las tres paredes del patio), tiene que ser <b>recirculadora, con filtro de carbón</b>. Hay que comprobar que el modelo funciona así y si trae el filtro.</li>
+    <li><b>Lavadora en la terraza (fase 2):</b> necesita punto de agua, desagüe y toma con protección diferencial. La terraza ya está cubierta (3 paredes y techo): no hace falta tejadillo. Conviene subirla sobre una base de 5–10 cm para que no se moje si entra agua.</li>
+  </ul>
+</section>
+
+<section id="reglas">
+  <h2>Medidas para el carpintero</h2>
+  <ul>
+    <li><b>Mesón:</b> 90 cm de alto y 60 cm de fondo.</li>
+    <li><b>Alacenas:</b> a 55 cm sobre el mesón.</li>
+    <li><b>Campana:</b> a 70 cm sobre los quemadores.</li>
+    <li><b>Paso libre:</b> 103 cm entre el mesón y los muebles de la derecha (37 cm de fondo).</li>
+  </ul>
+</section>
+
+</main>
+</div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+const C=window.CUINA;
+const fmt=n=>Math.round(n).toLocaleString('es-CO');
+const M=n=>(n/1e6).toLocaleString('es-CO',{maximumFractionDigits:1,minimumFractionDigits:1});
+const ST={v:['v','verificado'],p:['p','parcial'],e:['n','estimado']};
+const tag=s=>`<span class="tag ${ST[s][0]}">${ST[s][1]}</span>`;
+const rate=()=>{let r=3800;try{r=+localStorage.getItem('cuina-rate-3800')||3800}catch(e){}return Math.max(1000,r)};
+const eur=(lo,hi)=>`≈ ${fmt(lo/rate())}–${fmt(hi/rate())} €`;
+const L=id=>C.LAYOUTS.find(l=>l.id===id);
+
+function metrics(l){
+  let counter=0,vol=0;
+  for(const e of l.els){
+    const along=(e.x<5||e.x+e.w>195)?e.d:(e.y+e.d>320||e.y<5)?e.w:Math.max(e.w,e.d);
+    if(e.t==='base'&&e.y<330&&!(e.x>70&&e.y>260&&l.divider==='wall'))counter+=along;
+    if(e.t==='base')vol+=e.w*e.d*78*.7;
+    if(e.t==='tall')vol+=e.w*e.d*205*.75;
+    if(e.t==='wallc')vol+=e.w*e.d*72*.8;
+  }
+  return {counter:counter/100,vol:vol/1000};
+}
+
+function card(id,box){
+  const l=L(id),c=C.costOf(l),m=metrics(l),a=L('A0');
+  document.getElementById(box).innerHTML=`<article class="opt rec"><div class="k">${l.kicker}</div><h3>${l.name}</h3>${C.plan(l)}
+    <div class="meta"><span>Mesón de cocina <b>${m.counter.toLocaleString('es-CO',{maximumFractionDigits:1})} m</b></span><span>Muebles <b>${fmt(m.vol)} l</b></span></div>
+    <div class="price"><span data-p="${id}"></span></div>
+    <a href="cuina3d.html#${id}">Ver la ${id==='F1'?'fase 1':'fase 2'} en 3D →</a></article>
+    <div><p>${l.desc}</p><h3 style="margin-top:14px">A favor</h3><ul>${l.pros.map(p=>`<li>${p}</li>`).join('')}</ul>
+    <h3 style="margin-top:14px">En contra</h3><ul>${l.cons.map(p=>`<li>${p}</li>`).join('')}</ul>
+    <details style="margin-top:14px"><summary>Cómo está ahora (plano)</summary>${C.plan(a)}</details></div>`;
+}
+if(document.getElementById('f1card'))card('F1','f1card');if(document.getElementById('f2card'))card('F2','f2card');
+
+
+const a1=C.costOf(L('F1')),b1=C.costOf(L('F2'));
+for(const [id,c] of [['F1',a1],['F2',b1]])document.querySelectorAll(`[data-p="${id}"]`).forEach(e=>e.innerHTML=`${M(c.totLo)}–${M(c.totHi)} M COP <small>${eur(c.totLo,c.totHi)}${id==="F2"&&c.clo?` · si hacen falta viga y licencia: +${M(c.clo)}–${M(c.chi)} M`:''} · <a href="presupuesto.html">ver presupuesto</a></small>`);
+for(const [id,c] of [['F1',a1],['F2',b1]])document.querySelectorAll(`[data-pi="${id}"]`).forEach(e=>e.textContent=`${M(c.totLo)}–${M(c.totHi)} M COP · ${eur(c.totLo,c.totHi)}`);
+/* enlaces externos: si el visor no los abre, la dirección queda copiada */
+const toast=document.createElement('div');toast.id='toast';toast.setAttribute('role','status');document.body.appendChild(toast);let tt;
+const framed=window.top!==window;if(!framed)for(const x of document.querySelectorAll('a[href^="http"]'))x.target='_blank';
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="http"]');if(!a)return;if(!framed){a.target='_blank';return}
+  const show=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),6000)};
+  try{navigator.clipboard.writeText(a.href).then(()=>show('Enlace copiado. Si no se abrió, pégalo en el navegador: '+a.href),()=>show('Dirección: '+a.href))}catch(_){show('Dirección: '+a.href)}});
+})();
+</script>
+</body>
+</html>
